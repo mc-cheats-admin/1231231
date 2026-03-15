@@ -1,0 +1,593 @@
+/* ============================================
+   Preloader - Цифровая Вселенная
+   ============================================ */
+
+/* ============================================
+   Preloader Container
+   ============================================ */
+
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-dark-bg);
+    z-index: var(--z-preloader);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.preloader.complete {
+    pointer-events: none;
+}
+
+.preloader.shatter {
+    animation: preloader-shatter 0.8s var(--ease-out) forwards;
+}
+
+@keyframes preloader-shatter {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   Preloader Animation Container
+   ============================================ */
+
+.preloader-animation {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-20);
+}
+
+/* ============================================
+   Center Dot (Starting Point)
+   ============================================ */
+
+.preloader-center-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--color-neon-blue);
+    border-radius: var(--radius-full);
+    box-shadow: var(--glow-blue);
+    animation: center-dot-pulse 2s var(--ease-in-out) infinite;
+    z-index: 2;
+}
+
+@keyframes center-dot-pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0.7;
+    }
+}
+
+/* ============================================
+   Galaxy Formation Animation
+   ============================================ */
+
+.preloader-galaxy {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: galaxy-rotate 20s linear infinite;
+}
+
+@keyframes galaxy-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Galaxy Particles */
+.preloader-galaxy::before,
+.preloader-galaxy::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 2px;
+    background: var(--color-neon-cyan);
+    border-radius: var(--radius-full);
+    box-shadow: 
+        0 0 10px var(--color-neon-cyan),
+        0 0 20px var(--color-neon-cyan),
+        0 0 30px var(--color-neon-cyan);
+    animation: particle-expand 3s var(--ease-out) forwards;
+}
+
+.preloader-galaxy::before {
+    animation-delay: 0.1s;
+}
+
+.preloader-galaxy::after {
+    animation-delay: 0.2s;
+}
+
+@keyframes particle-expand {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.8;
+    }
+}
+
+/* ============================================
+   Galaxy Rings
+   ============================================ */
+
+.preloader-galaxy {
+    background: 
+        radial-gradient(circle at center, transparent 40%, var(--color-neon-blue) 40.5%, transparent 41%),
+        radial-gradient(circle at center, transparent 60%, var(--color-neon-purple) 60.5%, transparent 61%),
+        radial-gradient(circle at center, transparent 80%, var(--color-neon-cyan) 80.5%, transparent 81%);
+    opacity: 0;
+    animation: galaxy-rings-appear 2s var(--ease-out) 0.5s forwards;
+}
+
+@keyframes galaxy-rings-appear {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    100% {
+        opacity: 0.6;
+        transform: scale(1) rotate(180deg);
+    }
+}
+
+/* ============================================
+   Spiral Arms
+   ============================================ */
+
+.preloader-galaxy {
+    background-image: 
+        conic-gradient(from 0deg at 50% 50%, 
+            transparent 0deg,
+            var(--color-neon-blue) 30deg,
+            transparent 60deg,
+            transparent 180deg,
+            var(--color-neon-purple) 210deg,
+            transparent 240deg
+        );
+    mask-image: radial-gradient(circle at center, transparent 30%, black 40%, black 90%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle at center, transparent 30%, black 40%, black 90%, transparent 100%);
+}
+
+/* ============================================
+   Progress Bar Container
+   ============================================ */
+
+.preloader-progress {
+    position: relative;
+    width: 400px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: var(--space-6);
+}
+
+.preloader-progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(
+        90deg,
+        var(--color-neon-blue),
+        var(--color-neon-cyan),
+        var(--color-neon-purple),
+        var(--color-neon-pink)
+    );
+    background-size: 200% 100%;
+    border-radius: var(--radius-full);
+    box-shadow: 
+        0 0 10px var(--color-neon-blue),
+        0 0 20px var(--color-neon-cyan);
+    animation: 
+        progress-fill 3s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+        progress-shimmer 1.5s linear infinite;
+}
+
+@keyframes progress-fill {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+@keyframes progress-shimmer {
+    0% {
+        background-position: 0% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* ============================================
+   Preloader Text with Glitch Effect
+   ============================================ */
+
+.preloader-text {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    letter-spacing: var(--letter-spacing-wider);
+    text-align: center;
+    position: relative;
+    animation: text-fade-in 0.5s var(--ease-out);
+}
+
+@keyframes text-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Glitch Effect */
+.preloader-text.glitch {
+    animation: text-glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes text-glitch {
+    0% {
+        transform: translate(0);
+        opacity: 1;
+    }
+    20% {
+        transform: translate(-3px, 2px);
+        opacity: 0.8;
+    }
+    40% {
+        transform: translate(3px, -2px);
+        opacity: 0.8;
+    }
+    60% {
+        transform: translate(-2px, -3px);
+        opacity: 0.8;
+    }
+    80% {
+        transform: translate(2px, 3px);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(0);
+        opacity: 1;
+    }
+}
+
+/* Chromatic Aberration Effect */
+.preloader-text.glitch::before,
+.preloader-text.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+}
+
+.preloader-text.glitch::before {
+    color: var(--color-neon-cyan);
+    animation: glitch-aberration-1 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: -1;
+}
+
+.preloader-text.glitch::after {
+    color: var(--color-neon-pink);
+    animation: glitch-aberration-2 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: -2;
+}
+
+@keyframes glitch-aberration-1 {
+    0%, 100% {
+        transform: translate(0);
+        opacity: 0;
+    }
+    20% {
+        transform: translate(-4px, 0);
+        opacity: 0.7;
+    }
+    40% {
+        transform: translate(-2px, 0);
+        opacity: 0.7;
+    }
+    60% {
+        transform: translate(-3px, 0);
+        opacity: 0.7;
+    }
+    80% {
+        transform: translate(-1px, 0);
+        opacity: 0.7;
+    }
+}
+
+@keyframes glitch-aberration-2 {
+    0%, 100% {
+        transform: translate(0);
+        opacity: 0;
+    }
+    20% {
+        transform: translate(4px, 0);
+        opacity: 0.7;
+    }
+    40% {
+        transform: translate(2px, 0);
+        opacity: 0.7;
+    }
+    60% {
+        transform: translate(3px, 0);
+        opacity: 0.7;
+    }
+    80% {
+        transform: translate(1px, 0);
+        opacity: 0.7;
+    }
+}
+
+/* ============================================
+   Flash Effect (When Loading Complete)
+   ============================================ */
+
+.preloader.flash::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, var(--color-neon-cyan) 0%, transparent 70%);
+    border-radius: var(--radius-full);
+    transform: translate(-50%, -50%);
+    animation: flash-expand 0.6s var(--ease-out) forwards;
+    z-index: 10;
+}
+
+@keyframes flash-expand {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 0;
+    }
+    50% {
+        width: 200vw;
+        height: 200vw;
+        opacity: 1;
+    }
+    100% {
+        width: 300vw;
+        height: 300vw;
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   Shatter Effect (Geometric Fragments)
+   ============================================ */
+
+.preloader-fragment {
+    position: absolute;
+    background: var(--color-dark-surface);
+    border: 1px solid var(--color-neon-blue);
+    opacity: 1;
+    pointer-events: none;
+}
+
+.preloader-fragment.animate {
+    animation: fragment-shatter 0.8s var(--ease-out) forwards;
+}
+
+@keyframes fragment-shatter {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) rotate(var(--rotation)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   Particle Burst Effect
+   ============================================ */
+
+.preloader-particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--color-neon-blue);
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 10px var(--color-neon-blue);
+    pointer-events: none;
+}
+
+.preloader-particle.burst {
+    animation: particle-burst 1s var(--ease-out) forwards;
+}
+
+@keyframes particle-burst {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--px), var(--py)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   Collapse Animation (Galaxy Collapsing)
+   ============================================ */
+
+.preloader-galaxy.collapse {
+    animation: galaxy-collapse 0.6s var(--ease-in) forwards;
+}
+
+@keyframes galaxy-collapse {
+    0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+.preloader-center-dot.collapse {
+    animation: center-dot-collapse 0.6s var(--ease-in) forwards;
+}
+
+@keyframes center-dot-collapse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(3);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 768px) {
+    .preloader-animation {
+        width: 300px;
+        height: 300px;
+        margin-bottom: var(--space-16);
+    }
+    
+    .preloader-progress {
+        width: 300px;
+    }
+    
+    .preloader-text {
+        font-size: var(--font-size-base);
+        padding: 0 var(--space-4);
+    }
+}
+
+@media (max-width: 480px) {
+    .preloader-animation {
+        width: 250px;
+        height: 250px;
+        margin-bottom: var(--space-12);
+    }
+    
+    .preloader-progress {
+        width: 250px;
+    }
+    
+    .preloader-text {
+        font-size: var(--font-size-sm);
+    }
+}
+
+/* ============================================
+   Accessibility - Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader-galaxy,
+    .preloader-center-dot,
+    .preloader-progress-bar,
+    .preloader-text,
+    .preloader-fragment,
+    .preloader-particle {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+    
+    .preloader.shatter {
+        animation: none;
+        opacity: 0;
+        transition: opacity 0.3s ease-out;
+    }
+}
+
+/* ============================================
+   Loading States Text Variations
+   ============================================ */
+
+.preloader-text[data-state="init"]::after {
+    content: 'Инициализация квантового ядра...';
+}
+
+.preloader-text[data-state="neural"]::after {
+    content: 'Загрузка нейронных сетей...';
+}
+
+.preloader-text[data-state="sync"]::after {
+    content: 'Синхронизация измерений...';
+}
+
+.preloader-text[data-state="ready"]::after {
+    content: 'Вселенная готова';
+}
+
+/* ============================================
+   Performance Optimizations
+   ============================================ */
+
+.preloader,
+.preloader * {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+.preloader-galaxy {
+    transform: translateZ(0);
+}
+
+.preloader-progress-bar {
+    transform: translateZ(0);
+}

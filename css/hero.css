@@ -1,0 +1,604 @@
+/* ============================================
+   Hero Section - Цифровая Вселенная
+   ============================================ */
+
+/* ============================================
+   Hero Section Container
+   ============================================ */
+
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: var(--space-20) var(--container-padding);
+    background: var(--color-dark-bg);
+}
+
+/* ============================================
+   Hero Content
+   ============================================ */
+
+.hero-content {
+    position: relative;
+    z-index: var(--z-content);
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   Hero Title
+   ============================================ */
+
+.hero-title {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+}
+
+.hero-title-line {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--hero-title-size);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-wider);
+    color: var(--color-text-primary);
+    opacity: 0;
+}
+
+.hero-title-thin {
+    font-weight: var(--font-weight-light);
+}
+
+.hero-title-bold {
+    font-weight: var(--font-weight-black);
+    background: var(--gradient-blue-purple);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: var(--glow-blue);
+}
+
+/* Character decode animation */
+.hero-title-char {
+    display: inline-block;
+    opacity: 0;
+    animation: hero-char-decode 0.1s forwards;
+}
+
+@keyframes hero-char-decode {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) rotateX(-90deg);
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+/* Title line animations */
+.hero-title-line.animate {
+    animation: hero-title-appear 1s var(--ease-out) forwards;
+}
+
+@keyframes hero-title-appear {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   Hero Subtitle
+   ============================================ */
+
+.hero-subtitle {
+    font-family: var(--font-body);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-secondary);
+    max-width: 700px;
+    margin: 0 auto var(--space-12);
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.hero-subtitle.animate {
+    animation: hero-subtitle-appear 0.8s var(--ease-out) 0.5s forwards;
+}
+
+@keyframes hero-subtitle-appear {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   Hero CTA Button
+   ============================================ */
+
+.hero-cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5) var(--space-10);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--letter-spacing-wide);
+    color: var(--color-text-primary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+    transition: transform var(--duration-normal) var(--ease-out),
+                box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.hero-cta.animate {
+    animation: hero-cta-appear 0.8s var(--ease-out) 0.8s forwards;
+}
+
+@keyframes hero-cta-appear {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.hero-cta:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+}
+
+.hero-cta:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* CTA Text */
+.hero-cta-text {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* Animated gradient border */
+.hero-cta-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-full);
+    padding: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--color-neon-blue),
+        var(--color-neon-cyan),
+        var(--color-neon-purple),
+        var(--color-neon-pink),
+        var(--color-neon-blue)
+    );
+    background-size: 300% 100%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: hero-cta-border-flow 3s linear infinite;
+    z-index: 1;
+}
+
+.hero-cta:hover .hero-cta-border {
+    animation-duration: 1.5s;
+}
+
+@keyframes hero-cta-border-flow {
+    0% {
+        background-position: 0% center;
+    }
+    100% {
+        background-position: 300% center;
+    }
+}
+
+/* Inner glow effect */
+.hero-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.3) 0%, transparent 70%);
+    border-radius: var(--radius-full);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: all var(--duration-normal) var(--ease-out);
+    z-index: 0;
+}
+
+.hero-cta:hover::before {
+    width: 200%;
+    height: 200%;
+    opacity: 1;
+}
+
+/* Ripple effect on click */
+.hero-cta-ripple {
+    position: absolute;
+    border-radius: var(--radius-full);
+    background: rgba(0, 212, 255, 0.5);
+    transform: scale(0);
+    animation: hero-cta-ripple 0.6s var(--ease-out);
+    pointer-events: none;
+}
+
+@keyframes hero-cta-ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   Hero 3D Object (Dodecahedron)
+   ============================================ */
+
+.hero-3d-object {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--hero-3d-size);
+    height: var(--hero-3d-size);
+    transform: translate(-50%, -50%);
+    perspective: 1000px;
+    z-index: calc(var(--z-content) - 1);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.hero-3d-object.animate {
+    animation: hero-3d-appear 1.2s var(--ease-out) 0.3s forwards;
+}
+
+@keyframes hero-3d-appear {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5) rotateX(-90deg);
+    }
+    100% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(1) rotateX(0);
+    }
+}
+
+/* Dodecahedron container */
+.dodecahedron {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: dodecahedron-rotate 20s linear infinite;
+    transition: transform var(--duration-normal) var(--ease-out);
+}
+
+@keyframes dodecahedron-rotate {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+    100% {
+        transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+    }
+}
+
+/* Dodecahedron faces */
+.dodecahedron-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 212, 255, 0.05);
+    border: 1px solid var(--color-neon-blue);
+    box-shadow: inset 0 0 20px rgba(0, 212, 255, 0.2),
+                0 0 20px rgba(0, 212, 255, 0.1);
+    backdrop-filter: var(--backdrop-blur-md);
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+}
+
+/* Face positioning (simplified dodecahedron) */
+.dodecahedron-face:nth-child(1) {
+    transform: rotateY(0deg) translateZ(200px);
+}
+
+.dodecahedron-face:nth-child(2) {
+    transform: rotateY(72deg) translateZ(200px);
+}
+
+.dodecahedron-face:nth-child(3) {
+    transform: rotateY(144deg) translateZ(200px);
+}
+
+.dodecahedron-face:nth-child(4) {
+    transform: rotateY(216deg) translateZ(200px);
+}
+
+.dodecahedron-face:nth-child(5) {
+    transform: rotateY(288deg) translateZ(200px);
+}
+
+.dodecahedron-face:nth-child(6) {
+    transform: rotateX(90deg) translateZ(200px);
+}
+
+.dodecahedron-face:nth-child(7) {
+    transform: rotateX(-90deg) translateZ(200px);
+}
+
+.dodecahedron-face:nth-child(8) {
+    transform: rotateY(36deg) rotateX(45deg) translateZ(200px);
+}
+
+.dodecahedron-face:nth-child(9) {
+    transform: rotateY(108deg) rotateX(45deg) translateZ(200px);
+}
+
+.dodecahedron-face:nth-child(10) {
+    transform: rotateY(180deg) rotateX(45deg) translateZ(200px);
+}
+
+.dodecahedron-face:nth-child(11) {
+    transform: rotateY(252deg) rotateX(45deg) translateZ(200px);
+}
+
+.dodecahedron-face:nth-child(12) {
+    transform: rotateY(324deg) rotateX(45deg) translateZ(200px);
+}
+
+/* Parallax effect on mouse move */
+.hero-3d-object.parallax {
+    transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* ============================================
+   Scroll Indicator
+   ============================================ */
+
+.scroll-indicator {
+    position: absolute;
+    bottom: var(--space-12);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-content);
+    opacity: 1;
+    animation: scroll-indicator-pulse 2s var(--ease-in-out) infinite;
+    transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.scroll-indicator.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes scroll-indicator-pulse {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateX(-50%) translateY(10px);
+        opacity: 0.5;
+    }
+}
+
+/* Scroll arrow */
+.scroll-arrow {
+    width: 24px;
+    height: 24px;
+    border-right: 2px solid var(--color-neon-blue);
+    border-bottom: 2px solid var(--color-neon-blue);
+    transform: rotate(45deg);
+    box-shadow: var(--glow-blue);
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .hero-section {
+        padding: var(--space-16) var(--container-padding);
+    }
+
+    .hero-title-line {
+        font-size: clamp(2rem, 6vw, 4rem);
+    }
+
+    .hero-subtitle {
+        font-size: var(--font-size-lg);
+    }
+
+    .hero-3d-object {
+        width: 300px;
+        height: 300px;
+    }
+
+    .dodecahedron-face {
+        clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+    }
+
+    .dodecahedron-face:nth-child(n) {
+        transform: rotateY(calc(var(--i) * 72deg)) translateZ(150px);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 100vh;
+        padding: var(--space-12) var(--container-padding);
+    }
+
+    .hero-title {
+        gap: var(--space-2);
+        margin-bottom: var(--space-6);
+    }
+
+    .hero-title-line {
+        font-size: clamp(1.5rem, 5vw, 3rem);
+    }
+
+    .hero-subtitle {
+        font-size: var(--font-size-base);
+        margin-bottom: var(--space-8);
+    }
+
+    .hero-cta {
+        padding: var(--space-4) var(--space-8);
+        font-size: var(--font-size-base);
+    }
+
+    .hero-3d-object {
+        width: 250px;
+        height: 250px;
+        opacity: 0.4;
+    }
+
+    .dodecahedron-face:nth-child(n) {
+        transform: rotateY(calc(var(--i) * 72deg)) translateZ(125px);
+    }
+
+    .scroll-indicator {
+        bottom: var(--space-8);
+    }
+
+    .scroll-arrow {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: var(--space-10) var(--container-padding);
+    }
+
+    .hero-title-line {
+        font-size: clamp(1.25rem, 4vw, 2rem);
+    }
+
+    .hero-subtitle {
+        font-size: var(--font-size-sm);
+        margin-bottom: var(--space-6);
+    }
+
+    .hero-cta {
+        padding: var(--space-3) var(--space-6);
+        font-size: var(--font-size-sm);
+    }
+
+    .hero-3d-object {
+        width: 200px;
+        height: 200px;
+        opacity: 0.3;
+    }
+
+    .dodecahedron-face:nth-child(n) {
+        transform: rotateY(calc(var(--i) * 72deg)) translateZ(100px);
+    }
+}
+
+/* ============================================
+   Accessibility - Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-title-char,
+    .hero-title-line,
+    .hero-subtitle,
+    .hero-cta,
+    .hero-3d-object {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .dodecahedron {
+        animation: none !important;
+    }
+
+    .scroll-indicator {
+        animation: none !important;
+    }
+
+    .hero-cta-border {
+        animation: none !important;
+    }
+
+    .hero-cta:hover {
+        transform: none !important;
+    }
+}
+
+/* ============================================
+   High Contrast Mode
+   ============================================ */
+
+@media (prefers-contrast: high) {
+    .hero-title-bold {
+        -webkit-text-fill-color: var(--color-text-primary);
+        background: none;
+    }
+
+    .dodecahedron-face {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--color-text-primary);
+    }
+
+    .hero-cta-border {
+        background: var(--color-text-primary);
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    .hero-3d-object,
+    .scroll-indicator,
+    .hero-cta-border {
+        display: none !important;
+    }
+
+    .hero-section {
+        min-height: auto;
+        page-break-after: always;
+    }
+}

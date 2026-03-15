@@ -1,0 +1,653 @@
+/* ============================================
+   Timeline Section - Цифровая Вселенная
+   ============================================ */
+
+/* ============================================
+   Timeline Section Container
+   ============================================ */
+
+.timeline-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: var(--section-padding-y) 0;
+    overflow: hidden;
+    background: var(--color-dark-bg);
+}
+
+.timeline-container {
+    position: relative;
+    z-index: var(--z-content);
+    max-width: var(--container-max-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+/* ============================================
+   Timeline Title
+   ============================================ */
+
+.timeline-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-6xl);
+    font-weight: var(--font-weight-black);
+    letter-spacing: var(--letter-spacing-wider);
+    text-align: center;
+    margin-bottom: var(--space-20);
+    color: var(--color-text-primary);
+    background: var(--gradient-blue-purple);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================
+   Timeline Wrapper
+   ============================================ */
+
+.timeline-wrapper {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: var(--space-12) 0;
+}
+
+/* ============================================
+   Timeline Center Line
+   ============================================ */
+
+.timeline-line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--timeline-line-width);
+    height: 0;
+    background: linear-gradient(
+        180deg,
+        var(--color-neon-blue),
+        var(--color-neon-purple),
+        var(--color-neon-cyan)
+    );
+    transform: translateX(-50%);
+    box-shadow: 0 0 20px var(--color-neon-blue);
+    transition: height var(--duration-slow) var(--ease-out);
+    z-index: 1;
+}
+
+.timeline-line.growing {
+    animation: timeline-line-grow 2s var(--ease-out) forwards;
+}
+
+@keyframes timeline-line-grow {
+    0% {
+        height: 0;
+    }
+    100% {
+        height: 100%;
+    }
+}
+
+/* ============================================
+   Timeline Items
+   ============================================ */
+
+.timeline-items {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    z-index: 2;
+}
+
+/* ============================================
+   Timeline Item
+   ============================================ */
+
+.timeline-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity var(--duration-slow) var(--ease-out),
+                transform var(--duration-slow) var(--ease-out);
+}
+
+.timeline-item.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Alternating Left/Right Layout */
+.timeline-item:nth-child(odd) {
+    justify-content: flex-start;
+}
+
+.timeline-item:nth-child(even) {
+    justify-content: flex-end;
+}
+
+/* ============================================
+   Timeline Node (Center Dot)
+   ============================================ */
+
+.timeline-node {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--timeline-dot-size);
+    height: var(--timeline-dot-size);
+    background: var(--color-neon-blue);
+    border: 3px solid var(--color-dark-bg);
+    border-radius: var(--radius-full);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 20px var(--color-neon-blue),
+                0 0 40px var(--color-neon-blue);
+    z-index: 3;
+    opacity: 0;
+    animation: timeline-node-appear 0.6s var(--ease-out) forwards;
+}
+
+.timeline-item.animate .timeline-node {
+    animation: timeline-node-pulse 2s var(--ease-in-out) infinite;
+}
+
+@keyframes timeline-node-appear {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes timeline-node-pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 20px var(--color-neon-blue),
+                    0 0 40px var(--color-neon-blue);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        box-shadow: 0 0 30px var(--color-neon-blue),
+                    0 0 60px var(--color-neon-blue),
+                    0 0 80px var(--color-neon-blue);
+    }
+}
+
+/* Node Color Variations */
+.timeline-item:nth-child(1) .timeline-node {
+    background: var(--color-neon-blue);
+    box-shadow: 0 0 20px var(--color-neon-blue);
+}
+
+.timeline-item:nth-child(2) .timeline-node {
+    background: var(--color-neon-purple);
+    box-shadow: 0 0 20px var(--color-neon-purple);
+}
+
+.timeline-item:nth-child(3) .timeline-node {
+    background: var(--color-neon-cyan);
+    box-shadow: 0 0 20px var(--color-neon-cyan);
+}
+
+.timeline-item:nth-child(4) .timeline-node {
+    background: var(--color-neon-green);
+    box-shadow: 0 0 20px var(--color-neon-green);
+}
+
+.timeline-item:nth-child(5) .timeline-node {
+    background: var(--color-neon-orange);
+    box-shadow: 0 0 20px var(--color-neon-orange);
+}
+
+.timeline-item:nth-child(6) .timeline-node {
+    background: var(--color-neon-pink);
+    box-shadow: 0 0 20px var(--color-neon-pink);
+}
+
+.timeline-item:nth-child(7) .timeline-node {
+    background: var(--color-neon-gold);
+    box-shadow: 0 0 20px var(--color-neon-gold);
+}
+
+.timeline-item:nth-child(8) .timeline-node {
+    background: var(--color-neon-cyan);
+    box-shadow: 0 0 20px var(--color-neon-cyan);
+}
+
+/* ============================================
+   Timeline Card
+   ============================================ */
+
+.timeline-card {
+    position: relative;
+    width: calc(50% - 60px);
+    padding: var(--space-8);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    backdrop-filter: var(--backdrop-blur-lg);
+    transition: all var(--duration-normal) var(--ease-out);
+}
+
+/* Left Side Cards */
+.timeline-item:nth-child(odd) .timeline-card {
+    margin-right: auto;
+    transform-origin: right center;
+}
+
+/* Right Side Cards */
+.timeline-item:nth-child(even) .timeline-card {
+    margin-left: auto;
+    transform-origin: left center;
+}
+
+/* Card Hover Effect */
+.timeline-card:hover {
+    transform: scale(1.05);
+    border-color: var(--card-accent-color, var(--color-neon-blue));
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                0 0 40px var(--card-accent-glow, var(--glow-blue));
+}
+
+.timeline-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at center,
+        var(--card-accent-alpha, rgba(0, 212, 255, 0.1)) 0%,
+        transparent 70%
+    );
+    border-radius: var(--radius-xl);
+    opacity: 0;
+    transition: opacity var(--duration-normal) var(--ease-out);
+    pointer-events: none;
+}
+
+.timeline-card:hover::before {
+    opacity: 1;
+}
+
+/* Card Color Themes */
+.timeline-item:nth-child(1) .timeline-card {
+    --card-accent-color: var(--color-neon-blue);
+    --card-accent-glow: var(--glow-blue);
+    --card-accent-alpha: rgba(0, 212, 255, 0.1);
+}
+
+.timeline-item:nth-child(2) .timeline-card {
+    --card-accent-color: var(--color-neon-purple);
+    --card-accent-glow: var(--glow-purple);
+    --card-accent-alpha: rgba(181, 55, 255, 0.1);
+}
+
+.timeline-item:nth-child(3) .timeline-card {
+    --card-accent-color: var(--color-neon-cyan);
+    --card-accent-glow: var(--glow-cyan);
+    --card-accent-alpha: rgba(0, 255, 245, 0.1);
+}
+
+.timeline-item:nth-child(4) .timeline-card {
+    --card-accent-color: var(--color-neon-green);
+    --card-accent-glow: var(--glow-green);
+    --card-accent-alpha: rgba(0, 255, 136, 0.1);
+}
+
+.timeline-item:nth-child(5) .timeline-card {
+    --card-accent-color: var(--color-neon-orange);
+    --card-accent-glow: var(--glow-orange);
+    --card-accent-alpha: rgba(255, 107, 53, 0.1);
+}
+
+.timeline-item:nth-child(6) .timeline-card {
+    --card-accent-color: var(--color-neon-pink);
+    --card-accent-glow: var(--glow-pink);
+    --card-accent-alpha: rgba(255, 0, 110, 0.1);
+}
+
+.timeline-item:nth-child(7) .timeline-card {
+    --card-accent-color: var(--color-neon-gold);
+    --card-accent-glow: var(--glow-gold);
+    --card-accent-alpha: rgba(255, 215, 0, 0.1);
+}
+
+.timeline-item:nth-child(8) .timeline-card {
+    --card-accent-color: var(--color-neon-cyan);
+    --card-accent-glow: var(--glow-cyan);
+    --card-accent-alpha: rgba(0, 255, 245, 0.1);
+}
+
+/* ============================================
+   Timeline Year (Terminal Style)
+   ============================================ */
+
+.timeline-year {
+    font-family: 'Courier New', monospace;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-neon-green);
+    text-shadow: 0 0 10px var(--color-neon-green);
+    margin-bottom: var(--space-4);
+    animation: terminal-flicker 0.15s infinite;
+}
+
+@keyframes terminal-flicker {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.95;
+    }
+}
+
+/* ============================================
+   Timeline Event Title
+   ============================================ */
+
+.timeline-event-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-3);
+    letter-spacing: var(--letter-spacing-wide);
+}
+
+/* ============================================
+   Timeline Event Description
+   ============================================ */
+
+.timeline-event-description {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-secondary);
+}
+
+/* ============================================
+   Timeline Connector Lines
+   ============================================ */
+
+.timeline-connector {
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 2px;
+    background: var(--card-accent-color, var(--color-neon-blue));
+    box-shadow: 0 0 10px var(--card-accent-color, var(--color-neon-blue));
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+/* Left Side Connectors */
+.timeline-item:nth-child(odd) .timeline-connector {
+    right: -40px;
+}
+
+/* Right Side Connectors */
+.timeline-item:nth-child(even) .timeline-connector {
+    left: -40px;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .timeline-card {
+        width: calc(50% - 50px);
+        padding: var(--space-6);
+    }
+
+    .timeline-year {
+        font-size: var(--font-size-2xl);
+    }
+
+    .timeline-event-title {
+        font-size: var(--font-size-lg);
+    }
+
+    .timeline-event-description {
+        font-size: var(--font-size-sm);
+    }
+
+    .timeline-connector {
+        width: 30px;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-connector {
+        right: -30px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-connector {
+        left: -30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .timeline-section {
+        padding: var(--section-padding-y-mobile) 0;
+    }
+
+    .timeline-title {
+        font-size: var(--font-size-4xl);
+        margin-bottom: var(--space-16);
+    }
+
+    .timeline-wrapper {
+        padding: var(--space-8) 0;
+    }
+
+    /* Mobile: All Cards on Right Side */
+    .timeline-line {
+        left: 30px;
+    }
+
+    .timeline-item {
+        justify-content: flex-start !important;
+        padding-left: 60px;
+    }
+
+    .timeline-card {
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    .timeline-node {
+        left: 30px;
+    }
+
+    .timeline-connector {
+        left: 30px !important;
+        right: auto !important;
+    }
+
+    .timeline-year {
+        font-size: var(--font-size-xl);
+    }
+
+    .timeline-event-title {
+        font-size: var(--font-size-base);
+    }
+
+    .timeline-event-description {
+        font-size: var(--font-size-sm);
+    }
+
+    .timeline-items {
+        gap: var(--space-12);
+    }
+}
+
+@media (max-width: 480px) {
+    .timeline-card {
+        padding: var(--space-4);
+    }
+
+    .timeline-year {
+        font-size: var(--font-size-lg);
+        margin-bottom: var(--space-2);
+    }
+
+    .timeline-event-title {
+        font-size: var(--font-size-sm);
+        margin-bottom: var(--space-2);
+    }
+
+    .timeline-event-description {
+        font-size: var(--font-size-xs);
+    }
+
+    .timeline-node {
+        width: 16px;
+        height: 16px;
+    }
+
+    .timeline-connector {
+        width: 20px;
+    }
+
+    .timeline-items {
+        gap: var(--space-10);
+    }
+}
+
+/* ============================================
+   Accessibility - Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline-line {
+        animation: none;
+        height: 100%;
+    }
+
+    .timeline-node {
+        animation: none !important;
+    }
+
+    .timeline-item {
+        opacity: 1;
+        transform: none;
+    }
+
+    .timeline-card:hover {
+        transform: none;
+    }
+
+    .timeline-year {
+        animation: none;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    .timeline-section {
+        background: white;
+    }
+
+    .timeline-line {
+        background: black;
+        box-shadow: none;
+    }
+
+    .timeline-node {
+        background: black;
+        border-color: white;
+        box-shadow: none;
+    }
+
+    .timeline-card {
+        background: white;
+        border: 1px solid black;
+        box-shadow: none;
+        backdrop-filter: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .timeline-year {
+        color: black;
+        text-shadow: none;
+        animation: none;
+    }
+
+    .timeline-connector {
+        background: black;
+        box-shadow: none;
+    }
+}
+
+/* ============================================
+   Timeline Background Effects
+   ============================================ */
+
+.timeline-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 212, 255, 0.03) 0%,
+        transparent 70%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================================
+   Timeline Scroll Progress Indicator
+   ============================================ */
+
+.timeline-progress {
+    position: fixed;
+    top: 50%;
+    right: var(--space-8);
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    z-index: var(--z-navigation);
+}
+
+.timeline-progress-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+}
+
+.timeline-progress-dot.active {
+    background: var(--color-neon-blue);
+    border-color: var(--color-neon-blue);
+    box-shadow: 0 0 20px var(--color-neon-blue);
+    transform: scale(1.3);
+}
+
+.timeline-progress-dot:hover {
+    transform: scale(1.2);
+    border-color: var(--color-neon-cyan);
+}
+
+@media (max-width: 768px) {
+    .timeline-progress {
+        display: none;
+    }
+}

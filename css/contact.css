@@ -1,0 +1,877 @@
+/* ============================================
+   Contact Section - Цифровая Вселенная
+   ============================================ */
+
+/* ============================================
+   Contact Section Container
+   ============================================ */
+
+.contact-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--section-padding-y) 0;
+    overflow: hidden;
+    background: var(--color-dark-bg);
+}
+
+/* ============================================
+   Contact Background
+   ============================================ */
+
+.contact-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-background);
+    overflow: hidden;
+}
+
+.contact-bg-gradient {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 212, 255, 0.1) 0%,
+        rgba(181, 55, 255, 0.05) 50%,
+        transparent 100%
+    );
+    transform: translate(-50%, -50%);
+    animation: contact-bg-pulse 8s ease-in-out infinite;
+}
+
+@keyframes contact-bg-pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* ============================================
+   Contact Container
+   ============================================ */
+
+.contact-container {
+    position: relative;
+    z-index: var(--z-content);
+    max-width: 1200px;
+    width: 100%;
+    padding: 0 var(--container-padding);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    align-items: start;
+}
+
+/* ============================================
+   Contact Title with Scan Effect
+   ============================================ */
+
+.contact-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-6xl);
+    font-weight: var(--font-weight-black);
+    letter-spacing: var(--letter-spacing-wider);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-8);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-title-text {
+    position: relative;
+    display: inline-block;
+    opacity: 0;
+}
+
+.contact-title.animate .contact-title-text {
+    animation: contact-title-reveal 1s var(--ease-out) forwards;
+}
+
+@keyframes contact-title-reveal {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scanning Line Effect */
+.contact-title::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-neon-blue) 50%,
+        transparent
+    );
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+.contact-title.animate::before {
+    animation: contact-scan-line 1s var(--ease-out) forwards;
+}
+
+@keyframes contact-scan-line {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   Contact Info Section
+   ============================================ */
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+.contact-description {
+    font-family: var(--font-body);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+/* ============================================
+   Contact Details
+   ============================================ */
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.contact-detail-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: var(--backdrop-blur-md);
+    transition: all var(--duration-normal) var(--ease-out);
+    opacity: 0;
+    transform: translateX(-30px);
+}
+
+.contact-detail-item.animate {
+    animation: contact-detail-appear 0.6s var(--ease-out) forwards;
+}
+
+.contact-detail-item:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.contact-detail-item:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.contact-detail-item:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes contact-detail-appear {
+    0% {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.contact-detail-item:hover {
+    transform: translateX(5px);
+    border-color: var(--detail-color, var(--color-neon-blue));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2),
+                0 0 20px var(--detail-glow, var(--glow-blue));
+}
+
+/* Detail Color Themes */
+.contact-detail-item[data-type="email"] {
+    --detail-color: var(--color-neon-blue);
+    --detail-glow: var(--glow-blue);
+}
+
+.contact-detail-item[data-type="phone"] {
+    --detail-color: var(--color-neon-green);
+    --detail-glow: var(--glow-green);
+}
+
+.contact-detail-item[data-type="address"] {
+    --detail-color: var(--color-neon-purple);
+    --detail-glow: var(--glow-purple);
+}
+
+/* ============================================
+   Contact Detail Icon
+   ============================================ */
+
+.contact-detail-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--detail-color, var(--color-neon-blue));
+    border-radius: var(--radius-md);
+    box-shadow: 0 0 20px var(--detail-color, var(--color-neon-blue));
+    transition: all var(--duration-normal) var(--ease-out);
+}
+
+.contact-detail-item:hover .contact-detail-icon {
+    transform: rotate(15deg) scale(1.1);
+    box-shadow: 0 0 30px var(--detail-color, var(--color-neon-blue));
+}
+
+.contact-detail-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--color-dark-bg);
+    stroke-width: 2;
+    fill: none;
+}
+
+/* ============================================
+   Contact Detail Text
+   ============================================ */
+
+.contact-detail-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.contact-detail-label {
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+}
+
+.contact-detail-value {
+    font-family: var(--font-body);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+}
+
+/* ============================================
+   Social Links
+   ============================================ */
+
+.contact-social {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.contact-social-link {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    backdrop-filter: var(--backdrop-blur-md);
+    transition: all var(--duration-normal) var(--ease-out);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.contact-social-link.animate {
+    animation: contact-social-appear 0.6s var(--ease-out) forwards;
+}
+
+.contact-social-link:nth-child(1) {
+    animation-delay: 0.8s;
+}
+
+.contact-social-link:nth-child(2) {
+    animation-delay: 0.9s;
+}
+
+.contact-social-link:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.contact-social-link:nth-child(4) {
+    animation-delay: 1.1s;
+}
+
+@keyframes contact-social-appear {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.contact-social-link:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-neon-blue);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3),
+                0 0 20px var(--color-neon-blue);
+}
+
+.contact-social-link svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--color-text-primary);
+    transition: fill var(--duration-fast) var(--ease-out);
+}
+
+.contact-social-link:hover svg {
+    fill: var(--color-neon-blue);
+}
+
+/* ============================================
+   Contact Form
+   ============================================ */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-10);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-2xl);
+    backdrop-filter: var(--backdrop-blur-lg);
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.contact-form.animate {
+    animation: contact-form-appear 0.8s var(--ease-out) 0.3s forwards;
+}
+
+@keyframes contact-form-appear {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   Form Field
+   ============================================ */
+
+.form-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================
+   Form Input & Textarea
+   ============================================ */
+
+.form-input,
+.form-textarea,
+.form-select {
+    width: 100%;
+    padding: var(--space-4) var(--space-4) var(--space-3);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    color: var(--color-text-primary);
+    background: rgba(255, 255, 255, 0.03);
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    outline: none;
+    transition: all var(--duration-normal) var(--ease-out);
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom-color: var(--color-neon-blue);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.form-textarea {
+    min-height: var(--textarea-height);
+    resize: vertical;
+}
+
+/* ============================================
+   Floating Label
+   ============================================ */
+
+.form-label {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    color: var(--color-text-tertiary);
+    pointer-events: none;
+    transition: all var(--duration-normal) var(--ease-out);
+}
+
+.form-input:focus ~ .form-label,
+.form-input:not(:placeholder-shown) ~ .form-label,
+.form-textarea:focus ~ .form-label,
+.form-textarea:not(:placeholder-shown) ~ .form-label,
+.form-select:focus ~ .form-label,
+.form-select:not([value=""]) ~ .form-label {
+    top: -20px;
+    left: 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-neon-blue);
+    font-weight: var(--font-weight-medium);
+}
+
+/* ============================================
+   Form Field Underline Animation
+   ============================================ */
+
+.form-field::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--color-neon-blue),
+        var(--color-neon-cyan)
+    );
+    transition: width var(--duration-normal) var(--ease-out);
+}
+
+.form-field:focus-within::after {
+    width: 100%;
+}
+
+/* ============================================
+   Form Validation States
+   ============================================ */
+
+.form-input.invalid,
+.form-textarea.invalid,
+.form-select.invalid {
+    border-bottom-color: var(--color-neon-pink);
+    animation: form-shake 0.4s var(--ease-out);
+}
+
+@keyframes form-shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-10px);
+    }
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+.form-input.valid,
+.form-textarea.valid,
+.form-select.valid {
+    border-bottom-color: var(--color-neon-green);
+}
+
+/* ============================================
+   Form Error Message
+   ============================================ */
+
+.form-error {
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    color: var(--color-neon-pink);
+    margin-top: var(--space-2);
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: all var(--duration-fast) var(--ease-out);
+}
+
+.form-error.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   Form Select Styling
+   ============================================ */
+
+.form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300d4ff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--space-4) center;
+    padding-right: var(--space-10);
+    cursor: pointer;
+}
+
+.form-select option {
+    background: var(--color-dark-surface);
+    color: var(--color-text-primary);
+}
+
+/* ============================================
+   Submit Button
+   ============================================ */
+
+.form-submit {
+    position: relative;
+    width: 100%;
+    height: var(--input-height);
+    padding: 0 var(--space-8);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-wide);
+    color: var(--color-text-primary);
+    background: linear-gradient(
+        135deg,
+        var(--color-neon-blue),
+        var(--color-neon-purple)
+    );
+    background-size: 200% 200%;
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    overflow: hidden;
+    transition: all var(--duration-normal) var(--ease-out);
+}
+
+.form-submit:hover {
+    background-position: 100% 100%;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+}
+
+.form-submit:active {
+    transform: translateY(0);
+}
+
+/* Button States */
+.form-submit.loading {
+    width: var(--input-height);
+    border-radius: var(--radius-full);
+    pointer-events: none;
+}
+
+.form-submit.success {
+    background: var(--color-neon-green);
+    background-size: 100% 100%;
+}
+
+/* ============================================
+   Submit Button Content
+   ============================================ */
+
+.form-submit-text {
+    display: inline-block;
+    transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.form-submit.loading .form-submit-text,
+.form-submit.success .form-submit-text {
+    opacity: 0;
+}
+
+/* ============================================
+   Loading Spinner
+   ============================================ */
+
+.form-submit-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--color-text-primary);
+    border-radius: var(--radius-full);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: form-spinner-rotate 0.8s linear infinite;
+}
+
+.form-submit.loading .form-submit-spinner {
+    opacity: 1;
+}
+
+@keyframes form-spinner-rotate {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* ============================================
+   Success Checkmark
+   ============================================ */
+
+.form-submit-checkmark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+}
+
+.form-submit.success .form-submit-checkmark {
+    opacity: 1;
+    animation: form-checkmark-appear 0.4s var(--ease-out);
+}
+
+@keyframes form-checkmark-appear {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.form-submit-checkmark svg {
+    width: 100%;
+    height: 100%;
+    stroke: var(--color-dark-bg);
+    stroke-width: 3;
+    fill: none;
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+}
+
+.form-submit.success .form-submit-checkmark svg {
+    animation: form-checkmark-draw 0.4s var(--ease-out) forwards;
+}
+
+@keyframes form-checkmark-draw {
+    0% {
+        stroke-dashoffset: 50;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ============================================
+   Ripple Effect on Submit
+   ============================================ */
+
+.form-submit-ripple {
+    position: absolute;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(0);
+    animation: form-ripple 0.6s var(--ease-out);
+    pointer-events: none;
+}
+
+@keyframes form-ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: var(--space-12);
+    }
+
+    .contact-title {
+        font-size: var(--font-size-5xl);
+    }
+
+    .contact-form {
+        padding: var(--space-8);
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-section {
+        padding: var(--section-padding-y-mobile) 0;
+    }
+
+    .contact-title {
+        font-size: var(--font-size-4xl);
+        margin-bottom: var(--space-6);
+    }
+
+    .contact-description {
+        font-size: var(--font-size-base);
+    }
+
+    .contact-form {
+        padding: var(--space-6);
+        gap: var(--space-5);
+    }
+
+    .contact-detail-item {
+        padding: var(--space-3);
+    }
+
+    .contact-detail-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .contact-detail-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .contact-detail-value {
+        font-size: var(--font-size-base);
+    }
+
+    .contact-social-link {
+        width: 45px;
+        height: 45px;
+    }
+
+    .contact-social-link svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .form-submit {
+        font-size: var(--font-size-base);
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-title {
+        font-size: var(--font-size-3xl);
+    }
+
+    .contact-form {
+        padding: var(--space-5);
+    }
+
+    .contact-detail-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact-social {
+        justify-content: center;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+        font-size: var(--font-size-sm);
+    }
+}
+
+/* ============================================
+   Accessibility - Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-bg-gradient {
+        animation: none;
+    }
+
+    .form-input.invalid,
+    .form-textarea.invalid,
+    .form-select.invalid {
+        animation: none;
+    }
+
+    .form-submit-spinner {
+        animation: none;
+    }
+
+    .contact-detail-item:hover,
+    .contact-social-link:hover,
+    .form-submit:hover {
+        transform: none;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    .contact-bg {
+        display: none;
+    }
+
+    .contact-form {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .form-submit {
+        display: none;
+    }
+}

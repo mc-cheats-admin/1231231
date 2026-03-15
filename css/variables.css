@@ -1,0 +1,390 @@
+/* ============================================
+   CSS Variables - Цифровая Вселенная
+   ============================================ */
+
+:root {
+    /* ============================================
+       Color Palette - Dark Theme
+       ============================================ */
+    
+    /* Base Colors */
+    --color-black: #000000;
+    --color-dark-bg: #0a0a0f;
+    --color-dark-surface: #12121a;
+    --color-dark-elevated: #1a1a28;
+    
+    /* Neon Accent Colors */
+    --color-neon-blue: #00d4ff;
+    --color-neon-cyan: #00fff5;
+    --color-neon-purple: #b537ff;
+    --color-neon-pink: #ff006e;
+    --color-neon-green: #00ff88;
+    --color-neon-orange: #ff6b35;
+    --color-neon-gold: #ffd700;
+    
+    /* Text Colors */
+    --color-text-primary: #ffffff;
+    --color-text-secondary: rgba(255, 255, 255, 0.7);
+    --color-text-tertiary: rgba(255, 255, 255, 0.5);
+    --color-text-disabled: rgba(255, 255, 255, 0.3);
+    
+    /* Gradient Colors */
+    --gradient-blue-purple: linear-gradient(135deg, var(--color-neon-blue), var(--color-neon-purple));
+    --gradient-purple-pink: linear-gradient(135deg, var(--color-neon-purple), var(--color-neon-pink));
+    --gradient-cyan-green: linear-gradient(135deg, var(--color-neon-cyan), var(--color-neon-green));
+    --gradient-orange-gold: linear-gradient(135deg, var(--color-neon-orange), var(--color-neon-gold));
+    --gradient-rainbow: linear-gradient(90deg, 
+        var(--color-neon-blue), 
+        var(--color-neon-purple), 
+        var(--color-neon-pink), 
+        var(--color-neon-orange), 
+        var(--color-neon-gold), 
+        var(--color-neon-green), 
+        var(--color-neon-cyan)
+    );
+    
+    /* Glow Effects */
+    --glow-blue: 0 0 20px rgba(0, 212, 255, 0.5), 0 0 40px rgba(0, 212, 255, 0.3);
+    --glow-purple: 0 0 20px rgba(181, 55, 255, 0.5), 0 0 40px rgba(181, 55, 255, 0.3);
+    --glow-cyan: 0 0 20px rgba(0, 255, 245, 0.5), 0 0 40px rgba(0, 255, 245, 0.3);
+    --glow-pink: 0 0 20px rgba(255, 0, 110, 0.5), 0 0 40px rgba(255, 0, 110, 0.3);
+    --glow-green: 0 0 20px rgba(0, 255, 136, 0.5), 0 0 40px rgba(0, 255, 136, 0.3);
+    --glow-orange: 0 0 20px rgba(255, 107, 53, 0.5), 0 0 40px rgba(255, 107, 53, 0.3);
+    --glow-gold: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+    
+    /* ============================================
+       Typography
+       ============================================ */
+    
+    /* Font Families */
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    
+    /* Font Sizes */
+    --font-size-xs: 0.75rem;      /* 12px */
+    --font-size-sm: 0.875rem;     /* 14px */
+    --font-size-base: 1rem;       /* 16px */
+    --font-size-lg: 1.125rem;     /* 18px */
+    --font-size-xl: 1.25rem;      /* 20px */
+    --font-size-2xl: 1.5rem;      /* 24px */
+    --font-size-3xl: 1.875rem;    /* 30px */
+    --font-size-4xl: 2.25rem;     /* 36px */
+    --font-size-5xl: 3rem;        /* 48px */
+    --font-size-6xl: 3.75rem;     /* 60px */
+    --font-size-7xl: 4.5rem;      /* 72px */
+    --font-size-8xl: 6rem;        /* 96px */
+    --font-size-9xl: 8rem;        /* 128px */
+    
+    /* Font Weights */
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-black: 900;
+    
+    /* Line Heights */
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+    --line-height-loose: 2;
+    
+    /* Letter Spacing */
+    --letter-spacing-tight: -0.05em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.05em;
+    --letter-spacing-wider: 0.1em;
+    --letter-spacing-widest: 0.2em;
+    
+    /* ============================================
+       Spacing
+       ============================================ */
+    
+    --space-1: 0.25rem;   /* 4px */
+    --space-2: 0.5rem;    /* 8px */
+    --space-3: 0.75rem;   /* 12px */
+    --space-4: 1rem;      /* 16px */
+    --space-5: 1.25rem;   /* 20px */
+    --space-6: 1.5rem;    /* 24px */
+    --space-8: 2rem;      /* 32px */
+    --space-10: 2.5rem;   /* 40px */
+    --space-12: 3rem;     /* 48px */
+    --space-16: 4rem;     /* 64px */
+    --space-20: 5rem;     /* 80px */
+    --space-24: 6rem;     /* 96px */
+    --space-32: 8rem;     /* 128px */
+    --space-40: 10rem;    /* 160px */
+    --space-48: 12rem;    /* 192px */
+    --space-64: 16rem;    /* 256px */
+    
+    /* ============================================
+       Sizing
+       ============================================ */
+    
+    --container-max-width: 1400px;
+    --container-padding: var(--space-6);
+    
+    --navigation-height: 80px;
+    --navigation-height-scrolled: 64px;
+    
+    --section-padding-y: var(--space-32);
+    --section-padding-y-mobile: var(--space-20);
+    
+    /* ============================================
+       Border Radius
+       ============================================ */
+    
+    --radius-sm: 0.25rem;   /* 4px */
+    --radius-md: 0.5rem;    /* 8px */
+    --radius-lg: 1rem;      /* 16px */
+    --radius-xl: 1.5rem;    /* 24px */
+    --radius-2xl: 2rem;     /* 32px */
+    --radius-full: 9999px;
+    
+    /* ============================================
+       Shadows
+       ============================================ */
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    
+    /* ============================================
+       Z-Index Layers
+       ============================================ */
+    
+    --z-background: -1;
+    --z-base: 0;
+    --z-particles: 1;
+    --z-content: 10;
+    --z-navigation: 100;
+    --z-mobile-menu: 110;
+    --z-modal: 200;
+    --z-preloader: 300;
+    --z-cursor: 400;
+    
+    /* ============================================
+       Transitions & Animations
+       ============================================ */
+    
+    /* Durations */
+    --duration-instant: 0.1s;
+    --duration-fast: 0.2s;
+    --duration-normal: 0.3s;
+    --duration-slow: 0.5s;
+    --duration-slower: 0.8s;
+    --duration-slowest: 1s;
+    
+    /* Easing Functions */
+    --ease-linear: linear;
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-elastic: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+    --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    
+    /* ============================================
+       Backdrop Filters
+       ============================================ */
+    
+    --backdrop-blur-sm: blur(4px);
+    --backdrop-blur-md: blur(8px);
+    --backdrop-blur-lg: blur(16px);
+    --backdrop-blur-xl: blur(24px);
+    
+    /* ============================================
+       Opacity Levels
+       ============================================ */
+    
+    --opacity-0: 0;
+    --opacity-10: 0.1;
+    --opacity-20: 0.2;
+    --opacity-30: 0.3;
+    --opacity-40: 0.4;
+    --opacity-50: 0.5;
+    --opacity-60: 0.6;
+    --opacity-70: 0.7;
+    --opacity-80: 0.8;
+    --opacity-90: 0.9;
+    --opacity-100: 1;
+    
+    /* ============================================
+       Glassmorphism
+       ============================================ */
+    
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-blur: var(--backdrop-blur-lg);
+    
+    /* ============================================
+       Particles System
+       ============================================ */
+    
+    --particle-size-min: 1px;
+    --particle-size-max: 3px;
+    --particle-count: 200;
+    --particle-speed: 0.5;
+    --particle-connection-distance: 150px;
+    
+    /* ============================================
+       Responsive Breakpoints
+       ============================================ */
+    
+    --breakpoint-xs: 480px;
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+    --breakpoint-2xl: 1536px;
+    
+    /* ============================================
+       Animation Keyframes Variables
+       ============================================ */
+    
+    --animation-pulse-duration: 2s;
+    --animation-float-duration: 3s;
+    --animation-rotate-duration: 20s;
+    --animation-glow-duration: 2s;
+    --animation-shimmer-duration: 3s;
+}
+
+/* ============================================
+   Light Theme Variables
+   ============================================ */
+
+[data-theme="light"] {
+    /* Base Colors */
+    --color-dark-bg: #ffffff;
+    --color-dark-surface: #f5f5f7;
+    --color-dark-elevated: #e8e8ed;
+    
+    /* Text Colors */
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: rgba(0, 0, 0, 0.7);
+    --color-text-tertiary: rgba(0, 0, 0, 0.5);
+    --color-text-disabled: rgba(0, 0, 0, 0.3);
+    
+    /* Neon Colors (Adjusted for Light Theme) */
+    --color-neon-blue: #0099cc;
+    --color-neon-cyan: #00ccbb;
+    --color-neon-purple: #8833cc;
+    --color-neon-pink: #cc0055;
+    --color-neon-green: #00cc66;
+    --color-neon-orange: #cc5522;
+    --color-neon-gold: #ccaa00;
+    
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    
+    /* Shadows (Enhanced for Light Theme) */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+}
+
+/* ============================================
+   Custom Properties for Specific Components
+   ============================================ */
+
+:root {
+    /* Preloader */
+    --preloader-duration: 3s;
+    --preloader-particle-count: 100;
+    
+    /* Hero */
+    --hero-title-size: clamp(2.5rem, 8vw, 8rem);
+    --hero-3d-size: clamp(200px, 40vw, 500px);
+    
+    /* Capabilities */
+    --capability-card-width: 350px;
+    --capability-card-height: 400px;
+    
+    /* Technologies */
+    --tech-panel-width: 100vw;
+    --tech-scroll-snap: x mandatory;
+    
+    /* Gallery */
+    --gallery-columns: 3;
+    --gallery-gap: var(--space-6);
+    
+    /* Statistics */
+    --stat-number-size: clamp(3rem, 8vw, 6rem);
+    
+    /* Timeline */
+    --timeline-line-width: 2px;
+    --timeline-dot-size: 20px;
+    
+    /* Testimonials */
+    --testimonial-slide-duration: 5s;
+    
+    /* Cube */
+    --cube-size: clamp(200px, 40vw, 400px);
+    
+    /* Contact Form */
+    --input-height: 56px;
+    --textarea-height: 150px;
+    
+    /* Cursor */
+    --cursor-dot-size: 8px;
+    --cursor-outline-size: 40px;
+    --cursor-outline-delay: 0.1s;
+}
+
+/* ============================================
+   Media Query Adjustments
+   ============================================ */
+
+@media (max-width: 1024px) {
+    :root {
+        --container-padding: var(--space-4);
+        --section-padding-y: var(--space-24);
+        --gallery-columns: 2;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --navigation-height: 64px;
+        --section-padding-y: var(--space-20);
+        --gallery-columns: 1;
+        --font-size-6xl: 3rem;
+        --font-size-7xl: 3.5rem;
+        --font-size-8xl: 4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --container-padding: var(--space-3);
+        --section-padding-y: var(--space-16);
+        --font-size-5xl: 2rem;
+        --font-size-6xl: 2.5rem;
+        --font-size-7xl: 3rem;
+    }
+}
+
+/* ============================================
+   Reduced Motion Support
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-instant: 0s;
+        --duration-fast: 0s;
+        --duration-normal: 0s;
+        --duration-slow: 0s;
+        --duration-slower: 0s;
+        --duration-slowest: 0s;
+        --animation-pulse-duration: 0s;
+        --animation-float-duration: 0s;
+        --animation-rotate-duration: 0s;
+        --animation-glow-duration: 0s;
+        --animation-shimmer-duration: 0s;
+    }
+}

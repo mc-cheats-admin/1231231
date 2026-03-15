@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Интерактивный портал Цифровая Вселенная - погружение в космическое цифровое пространство">
+    <title>Цифровая Вселенная | Интерактивный Портал</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/preloader.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/capabilities.css">
+    <link rel="stylesheet" href="css/technologies.css">
+    <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/statistics.css">
+    <link rel="stylesheet" href="css/timeline.css">
+    <link rel="stylesheet" href="css/testimonials.css">
+    <link rel="stylesheet" href="css/cube.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/cursor.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-theme="dark">
+    
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+    
+    <!-- Preloader -->
+    <div class="preloader" data-preloader>
+        <div class="preloader-animation">
+            <div class="preloader-galaxy" data-preloader-galaxy></div>
+            <div class="preloader-center-dot"></div>
+        </div>
+        <div class="preloader-progress">
+            <div class="preloader-progress-bar" data-preloader-bar></div>
+        </div>
+        <div class="preloader-text" data-preloader-text>Инициализация квантового ядра...</div>
+    </div>
+    
+    <!-- Background Particles Canvas -->
+    <canvas class="particles-canvas" data-particles-canvas></canvas>
+    
+    <!-- Navigation -->
+    <nav class="navigation" data-navigation>
+        <div class="navigation-container">
+            <div class="navigation-logo" data-logo>
+                <span>Ц</span><span>И</span><span>Ф</span><span>Р</span><span>О</span><span>В</span><span>А</span><span>Я</span>
+            </div>
+            <div class="navigation-menu" data-nav-menu>
+                <a href="#hero" class="navigation-link active" data-nav-link="hero">Главная</a>
+                <a href="#capabilities" class="navigation-link" data-nav-link="capabilities">Возможности</a>
+                <a href="#technologies" class="navigation-link" data-nav-link="technologies">Технологии</a>
+                <a href="#gallery" class="navigation-link" data-nav-link="gallery">Галерея</a>
+                <a href="#contact" class="navigation-link" data-nav-link="contact">Контакты</a>
+            </div>
+            <div class="navigation-actions">
+                <button class="theme-toggle" data-theme-toggle aria-label="Переключить тему">
+                    <svg class="theme-icon" data-theme-icon viewBox="0 0 24 24" width="24" height="24">
+                        <path class="moon-path" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+                        <circle class="sun-circle" cx="12" cy="12" r="5" fill="currentColor" opacity="0"/>
+                        <g class="sun-rays" opacity="0">
+                            <line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="2"/>
+                            <line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="2"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="2"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2"/>
+                            <line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="2"/>
+                            <line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="2"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2"/>
+                        </g>
+                    </svg>
+                </button>
+                <button class="burger-menu" data-burger-menu aria-label="Меню">
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                    <span class="burger-line"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" data-mobile-overlay></div>
+    <div class="mobile-menu" data-mobile-menu>
+        <a href="#hero" class="mobile-menu-link" data-mobile-link>Главная</a>
+        <a href="#capabilities" class="mobile-menu-link" data-mobile-link>Возможности</a>
+        <a href="#technologies" class="mobile-menu-link" data-mobile-link>Технологии</a>
+        <a href="#gallery" class="mobile-menu-link" data-mobile-link>Галерея</a>
+        <a href="#contact" class="mobile-menu-link" data-mobile-link>Контакты</a>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero" data-section="hero">
+        <div class="hero-content">
+            <h1 class="hero-title" data-hero-title>
+                <span class="hero-title-line hero-title-thin" data-title-line-1>ИССЛЕДУЙ</span>
+                <span class="hero-title-line hero-title-bold" data-title-line-2>ЦИФРОВУЮ ВСЕЛЕННУЮ</span>
+            </h1>
+            <p class="hero-subtitle" data-hero-subtitle>
+                Погрузитесь в бесконечное пространство технологий и инноваций
+            </p>
+            <button class="hero-cta" data-hero-cta>
+                <span class="hero-cta-text">Начать путешествие</span>
+                <span class="hero-cta-border"></span>
+            </button>
+        </div>
+        <div class="hero-3d-object" data-hero-3d>
+            <div class="dodecahedron" data-dodecahedron>
+                <div class="dodecahedron-face"></div>
+                <div class="dodecahedron-face"></div>
+                <div class="dodecahedron-face"></div>
+                <div class="dodecahedron-face"></div>
+                <div class="dodecahedron-face"></div>
+                <div class="dodecahedron-face"></div>
+                <div class="dodecahedron-face"></div>
+                <div class="dodecahedron-face"></div>
+                <div class="dodecahedron-face"></div>
+                <div class="dodecahedron-face"></div>
+                <div class="dodecahedron-face"></div>
+                <div class="dodecahedron-face"></div>
+            </div>
+        </div>
+        <div class="scroll-indicator" data-scroll-indicator>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+    
+    <!-- Capabilities Section -->
+    <section class="capabilities-section" id="capabilities" data-section="capabilities">
+        <div class="section-container">
+            <h2 class="section-title" data-animate-title>
+                <span class="section-title-line"></span>
+                <span class="section-title-text">ВОЗМОЖНОСТИ</span>
+            </h2>
+            <p class="section-description typewriter" data-typewriter>
+                Откройте для себя безграничные возможности цифровой вселенной, где технологии встречаются с воображением
+            </p>
+            <div class="capabilities-grid" data-capabilities-grid>
+                <div class="capability-card" data-capability-card data-color="blue">
+                    <div class="capability-icon" data-capability-icon>
+                        <svg viewBox="0 0 100 100" width="80" height="80">
+                            <path class="icon-path" d="M50 10 L90 50 L50 90 L10 50 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="320" stroke-dashoffset="320"/>
+                            <circle cx="50" cy="50" r="15" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="94" stroke-dashoffset="94"/>
+                        </svg>
+                    </div>
+                    <h3 class="capability-title">Молниеносная скорость</h3>
+                    <p class="capability-description">Обработка данных со скоростью света благодаря квантовым алгоритмам и оптимизированной архитектуре</p>
+                    <div class="capability-gradient"></div>
+                </div>
+                
+                <div class="capability-card" data-capability-card data-color="purple">
+                    <div class="capability-icon" data-capability-icon>
+                        <svg viewBox="0 0 100 100" width="80" height="80">
+                            <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="220" stroke-dashoffset="220"/>
+                            <path class="icon-path" d="M50 20 L50 80 M20 50 L80 50" stroke="currentColor" stroke-width="2" stroke-dasharray="120" stroke-dashoffset="120"/>
+                        </svg>
+                    </div>
+                    <h3 class="capability-title">Адаптивная система</h3>
+                    <p class="capability-description">Интеллектуальная адаптация под любые задачи с использованием машинного обучения</p>
+                    <div class="capability-gradient"></div>
+                </div>
+                
+                <div class="capability-card" data-capability-card data-color="green">
+                    <div class="capability-icon" data-capability-icon>
+                        <svg viewBox="0 0 100 100" width="80" height="80">
+                            <path class="icon-path" d="M50 20 Q70 40 50 60 Q30 40 50 20 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="160" stroke-dashoffset="160"/>
+                            <circle cx="50" cy="45" r="8" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="50" stroke-dashoffset="50"/>
+                        </svg>
+                    </div>
+                    <h3 class="capability-title">Визуальная аналитика</h3>
+                    <p class="capability-description">Превращение сложных данных в понятные визуальные паттерны и инсайты</p>
+                    <div class="capability-gradient"></div>
+                </div>
+                
+                <div class="capability-card" data-capability-card data-color="cyan">
+                    <div class="capability-icon" data-capability-icon>
+                        <svg viewBox="0 0 100 100" width="80" height="80">
+                            <rect x="30" y="30" width="40" height="40" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="160" stroke-dashoffset="160"/>
+                            <path class="icon-path" d="M50 30 L50 70 M30 50 L70 50" stroke="currentColor" stroke-width="2" stroke-dasharray="80" stroke-dashoffset="80"/>
+                        </svg>
+                    </div>
+                    <h3 class="capability-title">Защита данных</h3>
+                    <p class="capability-description">Многоуровневая система безопасности с шифрованием военного уровня</p>
+                    <div class="capability-gradient"></div>
+                </div>
+                
+                <div class="capability-card" data-capability-card data-color="orange">
+                    <div class="capability-icon" data-capability-icon>
+                        <svg viewBox="0 0 100 100" width="80" height="80">
+                            <path class="icon-path" d="M20 80 L35 40 L50 60 L65 30 L80 50" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="200" stroke-dashoffset="200"/>
+                            <circle cx="35" cy="40" r="4" fill="currentColor"/>
+                            <circle cx="50" cy="60" r="4" fill="currentColor"/>
+                            <circle cx="65" cy="30" r="4" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3 class="capability-title">Прогнозирование</h3>
+                    <p class="capability-description">Предсказание трендов и паттернов с точностью до 99.9% благодаря AI</p>
+                    <div class="capability-gradient"></div>
+                </div>
+                
+                <div class="capability-card" data-capability-card data-color="pink">
+                    <div class="capability-icon" data-capability-icon>
+                        <svg viewBox="0 0 100 100" width="80" height="80">
+                            <circle cx="50" cy="35" r="15" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="94" stroke-dashoffset="94"/>
+                            <path class="icon-path" d="M35 50 Q50 60 65 50" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="40" stroke-dashoffset="40"/>
+                            <path d="M30 65 Q50 80 70 65" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="60" stroke-dashoffset="60"/>
+                        </svg>
+                    </div>
+                    <h3 class="capability-title">Нейронные связи</h3>
+                    <p class="capability-description">Глубокое обучение и нейронные сети для решения сложнейших задач</p>
+                    <div class="capability-gradient"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Technologies Section -->
+    <section class="technologies-section" id="technologies" data-section="technologies">
+        <div class="technologies-wrapper" data-technologies-wrapper>
+            <div class="technology-panel" data-tech-panel="quantum" data-color="blue">
+                <div class="technology-content">
+                    <h2 class="technology-title">Квантовые вычисления</h2>
+                    <p class="technology-description">Используем принципы квантовой механики для обработки информации на субатомном уровне</p>
+                    <div class="quantum-atom" data-quantum-atom>
+                        <div class="atom-nucleus"></div>
+                        <div class="atom-orbit orbit-1">
+                            <div class="atom-electron"></div>
+                        </div>
+                        <div class="atom-orbit orbit-2">
+                            <div class="atom-electron"></div>
+                        </div>
+                        <div class="atom-orbit orbit-3">
+                            <div class="atom-electron"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="technology-panel" data-tech-panel="neural" data-color="purple">
+                <div class="technology-content">
+                    <h2 class="technology-title">Нейронные сети</h2>
+                    <p class="technology-description">Глубокое обучение и искусственный интеллект для решения комплексных задач</p>
+                    <div class="neural-network" data-neural-network>
+                        <div class="neural-layer input-layer">
+                            <div class="neural-node" data-node="input"></div>
+                            <div class="neural-node" data-node="input"></div>
+                            <div class="neural-node" data-node="input"></div>
+                        </div>
+                        <div class="neural-layer hidden-layer">
+                            <div class="neural-node" data-node="hidden"></div>
+                            <div class="neural-node" data-node="hidden"></div>
+                            <div class="neural-node" data-node="hidden"></div>
+                            <div class="neural-node" data-node="hidden"></div>
+                        </div>
+                        <div class="neural-layer output-layer">
+                            <div class="neural-node" data-node="output"></div>
+                            <div class="neural-node" data-node="output"></div>
+                        </div>
+                        <svg class="neural-connections" data-neural-connections></svg>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="technology-panel" data-tech-panel="blockchain" data-color="green">
+                <div class="technology-content">
+                    <h2 class="technology-title">Блокчейн</h2>
+                    <p class="technology-description">Децентрализованная система хранения данных с криптографической защитой</p>
+                    <div class="blockchain-chain" data-blockchain-chain>
+                        <div class="blockchain-block" data-block>
+                            <div class="block-hash" data-block-hash></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="technology-panel" data-tech-panel="ar" data-color="orange">
+                <div class="technology-content">
+                    <h2 class="technology-title">Дополненная реальность</h2>
+                    <p class="technology-description">Наложение цифровой информации на физический мир в реальном времени</p>
+                    <div class="ar-frame" data-ar-frame>
+                        <div class="ar-corner ar-corner-tl"></div>
+                        <div class="ar-corner ar-corner-tr"></div>
+                        <div class="ar-corner ar-corner-bl"></div>
+                        <div class="ar-corner ar-corner-br"></div>
+                        <div class="ar-scan-line" data-ar-scan></div>
+                        <div class="ar-object" data-ar-object></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="technology-panel" data-tech-panel="space" data-color="gold">
+                <div class="technology-content">
+                    <h2 class="technology-title">Космические технологии</h2>
+                    <p class="technology-description">Исследование космоса и спутниковые системы нового поколения</p>
+                    <div class="solar-system" data-solar-system>
+                        <div class="sun"></div>
+                        <div class="planet-orbit orbit-1">
+                            <div class="planet planet-1"></div>
+                        </div>
+                        <div class="planet-orbit orbit-2">
+                            <div class="planet planet-2"></div>
+                        </div>
+                        <div class="planet-orbit orbit-3">
+                            <div class="planet planet-3"></div>
+                        </div>
+                        <div class="planet-orbit orbit-4">
+                            <div class="planet planet-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="technologies-progress" data-tech-progress></div>
+        <div class="technologies-dots" data-tech-dots>
+            <button class="tech-dot active" data-tech-dot="0"></button>
+            <button class="tech-dot" data-tech-dot="1"></button>
+            <button class="tech-dot" data-tech-dot="2"></button>
+            <button class="tech-dot" data-tech-dot="3"></button>
+            <button class="tech-dot" data-tech-dot="4"></button>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery" data-section="gallery">
+        <div class="section-container">
+            <h2 class="section-title gallery-title" data-gallery-title>
+                <span class="title-part title-top">ГАЛЕ</span>
+                <span class="title-part title-bottom">РЕЯ</span>
+            </h2>
+            <div class="gallery-filters" data-gallery-filters>
+                <button class="gallery-filter active" data-filter="all">Все</button>
+                <button class="gallery-filter" data-filter="design">Дизайн</button>
+                <button class="gallery-filter" data-filter="development">Разработка</button>
+                <button class="gallery-filter" data-filter="3d">3D</button>
+                <button class="gallery-filter" data-filter="animation">Анимация</button>
+            </div>
+            <div class="gallery-grid" data-gallery-grid>
+                <div class="gallery-item" data-gallery-item data-category="design" data-item-id="1">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-item-title">Проект Нова</h3>
+                        <p class="gallery-item-description">Современный UI/UX дизайн</p>
+                        <div class="gallery-expand-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-gallery-item data-category="development" data-item-id="2">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-item-title">Квантовый API</h3>
+                        <p class="gallery-item-description">Высокопроизводительный бэкенд</p>
+                        <div class="gallery-expand-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-gallery-item data-category="3d" data-item-id="3">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-item-title">Космическая станция</h3>
+                        <p class="gallery-item-description">3D моделирование и рендеринг</p>
+                        <div class="gallery-expand-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-gallery-item data-category="animation" data-item-id="4">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-item-title">Частицы света</h3>
+                        <p class="gallery-item-description">Процедурная анимация</p>
+                        <div class="gallery-expand-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-gallery-item data-category="design" data-item-id="5">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-item-title">Интерфейс будущего</h3>
+                        <p class="gallery-item-description">Футуристический дизайн</p>
+                        <div class="gallery-expand-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-gallery-item data-category="development" data-item-id="6">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);"></div>
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-item-title">Микросервисы</h3>
+                        <p class="gallery-item-description">Облачная архитектура</p>
+                        <div class="gallery-expand-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Statistics Section -->
+    <section class="statistics-section" data-section="statistics">
+        <div class="section-container">
+            <div class="statistics-grid" data-statistics-grid>
+                <div class="statistic-item" data-statistic-item>
+                    <div class="statistic-value" data-statistic-value="1000">0</div>
+                    <div class="statistic-label">Проектов завершено</div>
+                </div>
+                <div class="statistic-item" data-statistic-item>
+                    <div class="statistic-value" data-statistic-value="500">0</div>
+                    <div class="statistic-label">Довольных клиентов</div>
+                </div>
+                <div class="statistic-item" data-statistic-item>
+                    <div class="statistic-value" data-statistic-value="50">0</div>
+                    <div class="statistic-label">Наград получено</div>
+                </div>
+                <div class="statistic-item" data-statistic-item>
+                    <div class="statistic-value" data-statistic-value="99">0</div>
+                    <div class="statistic-label">% Удовлетворенности</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Timeline Section -->
+    <section class="timeline-section" data-section="timeline">
+        <div class="section-container">
+            <h2 class="section-title" data-animate-title>
+                <span class="section-title-line"></span>
+                <span class="section-title-text">НАША ИСТОРИЯ</span>
+            </h2>
+            <div class="timeline" data-timeline>
+                <div class="timeline-item" data-timeline-item>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <h3 class="timeline-title">Основание</h3>
+                        <p class="timeline-description">Начало пути в мире цифровых технологий</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-timeline-item>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2021</div>
+                        <h3 class="timeline-title">Первый прорыв</h3>
+                        <p class="timeline-description">Запуск квантовой платформы обработки данных</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-timeline-item>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023</div>
+                        <h3 class="timeline-title">Глобальная экспансия</h3>
+                        <p class="timeline-description">Открытие офисов в 15 странах мира</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-timeline-item>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2026</div>
+                        <h3 class="timeline-title">Будущее сегодня</h3>
+                        <p class="timeline-description">Лидеры в области AI и квантовых вычислений</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" data-section="testimonials">
+        <div class="section-container">
+            <h2 class="section-title" data-animate-title>
+                <span class="section-title-line"></span>
+                <span class="section-title-text">ОТЗЫВЫ</span>
+            </h2>
+            <div class="testimonials-slider" data-testimonials-slider>
+                <div class="testimonial-card" data-testimonial-card>
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Невероятная команда профессионалов! Они превратили наши идеи в реальность, превзойдя все ожидания.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar"></div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">Александр Петров</div>
+                            <div class="testimonial-position">CEO, TechCorp</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-testimonial-card>
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Работа с Цифровой Вселенной - это опыт, который изменил наш подход к технологиям навсегда.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar"></div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">Мария Иванова</div>
+                            <div class="testimonial-position">CTO, InnovateLab</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-testimonial-card>
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Их инновационный подход и внимание к деталям делают каждый проект шедевром.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar"></div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">Дмитрий Соколов</div>
+                            <div class="testimonial-position">Founder, StartupHub</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonials-navigation">
+                <button class="testimonial-nav-btn testimonial-prev" data-testimonial-prev>←</button>
+                <button class="testimonial-nav-btn testimonial-next" data-testimonial-next>→</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Interactive Cube Section -->
+    <section class="cube-section" data-section="cube">
+        <div class="section-container">
+            <h2 class="section-title" data-animate-title>
+                <span class="section-title-line"></span>
+                <span class="section-title-text">ИНТЕРАКТИВНЫЙ КУБ</span>
+            </h2>
+            <p class="section-description">Управляйте кубом с помощью мыши или касания</p>
+            <div class="cube-container" data-cube-container>
+                <div class="cube" data-cube>
+                    <div class="cube-face cube-front">FRONT</div>
+                    <div class="cube-face cube-back">BACK</div>
+                    <div class="cube-face cube-right">RIGHT</div>
+                    <div class="cube-face cube-left">LEFT</div>
+                    <div class="cube-face cube-top">TOP</div>
+                    <div class="cube-face cube-bottom">BOTTOM</div>
+                </div>
+            </div>
+            <div class="cube-controls">
+                <button class="cube-control-btn" data-cube-reset>Сбросить</button>
+                <button class="cube-control-btn" data-cube-auto>Авто-вращение</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact" data-section="contact">
+        <div class="section-container">
+            <h2 class="section-title" data-animate-title>
+                <span class="section-title-line"></span>
+                <span class="section-title-text">СВЯЗАТЬСЯ С НАМИ</span>
+            </h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="contact-info-content">
+                            <h3 class="contact-info-title">Адрес</h3>
+                            <p class="contact-info-text">Москва, ул. Инновационная, 42</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="contact-info-content">
+                            <h3 class="contact-info-title">Телефон</h3>
+                            <p class="contact-info-text">+7 (495) 123-45-67</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="contact-info-content">
+                            <h3 class="contact-info-title">Email</h3>
+                            <p class="contact-info-text">info@digital-universe.ru</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" data-contact-form>
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Ваше имя" required data-form-input>
+                        <span class="form-line"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Email" required data-form-input>
+                        <span class="form-line"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" class="form-input" placeholder="Телефон" data-form-input>
+                        <span class="form-line"></span>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-input form-textarea" placeholder="Сообщение" rows="5" required data-form-input></textarea>
+                        <span class="form-line"></span>
+                    </div>
+                    <button type="submit" class="form-submit" data-form-submit>
+                        <span class="form-submit-text">Отправить</span>
+                        <span class="form-submit-border"></span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer" data-footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3 class="footer-title">Цифровая Вселенная</h3>
+                    <p class="footer-description">Исследуем границы возможного в мире технологий</p>
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-link" aria-label="Telegram">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" fill="currentColor"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="footer-social-link" aria-label="VK">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.84 11.94c.35.34.72.67 1.04 1.05.14.17.28.34.39.54.15.27.01.57-.24.59l-1.59.01c-.41.03-.74-.13-1.02-.41-.22-.22-.42-.45-.63-.68-.09-.09-.17-.19-.28-.26-.21-.14-.39-.1-.51.12-.12.23-.15.48-.17.73-.02.35-.17.44-.52.46-.76.03-1.48-.08-2.15-.44-.59-.31-1.05-.76-1.46-1.28-.79-1.01-1.39-2.13-1.93-3.29-.11-.24-.03-.37.23-.38.43-.01.86-.01 1.29 0 .18 0 .3.11.37.28.23.55.52 1.07.88 1.56.09.13.19.25.32.35.15.11.27.08.35-.09.05-.11.08-.23.1-.35.04-.32.05-.64 0-.96-.03-.2-.15-.33-.35-.37-.1-.02-.08-.06-.03-.12.09-.11.17-.18.33-.18h1.23c.19.04.24.13.26.32v1.37c0 .08.04.31.18.36.11.03.19-.08.25-.16.31-.36.54-.78.74-1.21.09-.18.16-.37.24-.56.06-.14.15-.21.31-.21h1.66c.05 0 .1 0 .15.01.21.03.27.15.21.35-.09.3-.29.54-.47.79-.19.26-.39.51-.58.77-.17.24-.16.36.03.57z" fill="currentColor"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="footer-social-link" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" fill="currentColor"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero" class="footer-link">Главная</a></li>
+                        <li><a href="#capabilities" class="footer-link">Возможности</a></li>
+                        <li><a href="#technologies" class="footer-link">Технологии</a></li>
+                        <li><a href="#gallery" class="footer-link">Галерея</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Услуги</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Веб-разработка</a></li>
+                        <li><a href="#" class="footer-link">Мобильные приложения</a></li>
+                        <li><a href="#" class="footer-link">AI & ML</a></li>
+                        <li><a href="#" class="footer-link">Консалтинг</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Контакты</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:+74951234567" class="footer-link">+7 (495) 123-45-67</a></li>
+                        <li><a href="mailto:info@digital-universe.ru" class="footer-link">info@digital-universe.ru</a></li>
+                        <li class="footer-link">Москва, ул. Инновационная, 42</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 Цифровая Вселенная. Все права защищены.</p>
+                <div class="footer-bottom-links">
+                    <a href="#" class="footer-bottom-link">Политика конфиденциальности</a>
+                    <a href="#" class="footer-bottom-link">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/preloader.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/hero.js"></script>
+    <script src="js/capabilities.js"></script>
+    <script src="js/technologies.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/statistics.js"></script>
+    <script src="js/timeline.js"></script>
+    <script src="js/testimonials.js"></script>
+    <script src="js/cube.js"></script>
+    <script src="js/contact.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/scroll.js"></script>
+    <script src="js/main.js"></script>
+    
+</body>
+</html>

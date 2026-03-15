@@ -1,0 +1,592 @@
+/* ============================================
+   Navigation - Цифровая Вселенная
+   ============================================ */
+
+/* ============================================
+   Navigation Container
+   ============================================ */
+
+.navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--navigation-height);
+    z-index: var(--z-navigation);
+    transition: height var(--duration-normal) var(--ease-out),
+                background-color var(--duration-normal) var(--ease-out),
+                backdrop-filter var(--duration-normal) var(--ease-out);
+    background-color: transparent;
+}
+
+.navigation.scrolled {
+    height: var(--navigation-height-scrolled);
+    background-color: rgba(10, 10, 15, 0.8);
+    backdrop-filter: var(--backdrop-blur-lg);
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.1);
+}
+
+.navigation.scrolled::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-neon-blue) 20%,
+        var(--color-neon-purple) 50%,
+        var(--color-neon-cyan) 80%,
+        transparent
+    );
+    opacity: 0;
+    animation: navigation-line-appear 0.5s var(--ease-out) forwards;
+}
+
+@keyframes navigation-line-appear {
+    to {
+        opacity: 1;
+    }
+}
+
+.navigation-container {
+    max-width: var(--container-max-width);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ============================================
+   Navigation Logo
+   ============================================ */
+
+.navigation-logo {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-wider);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    display: flex;
+    gap: 2px;
+    transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.navigation.scrolled .navigation-logo {
+    font-size: var(--font-size-xl);
+}
+
+.navigation-logo span {
+    display: inline-block;
+    transition: transform var(--duration-fast) var(--ease-bounce);
+}
+
+.navigation:hover .navigation-logo span:nth-child(1) {
+    animation: logo-bounce 0.6s var(--ease-bounce) 0s;
+}
+
+.navigation:hover .navigation-logo span:nth-child(2) {
+    animation: logo-bounce 0.6s var(--ease-bounce) 0.05s;
+}
+
+.navigation:hover .navigation-logo span:nth-child(3) {
+    animation: logo-bounce 0.6s var(--ease-bounce) 0.1s;
+}
+
+.navigation:hover .navigation-logo span:nth-child(4) {
+    animation: logo-bounce 0.6s var(--ease-bounce) 0.15s;
+}
+
+.navigation:hover .navigation-logo span:nth-child(5) {
+    animation: logo-bounce 0.6s var(--ease-bounce) 0.2s;
+}
+
+.navigation:hover .navigation-logo span:nth-child(6) {
+    animation: logo-bounce 0.6s var(--ease-bounce) 0.25s;
+}
+
+.navigation:hover .navigation-logo span:nth-child(7) {
+    animation: logo-bounce 0.6s var(--ease-bounce) 0.3s;
+}
+
+.navigation:hover .navigation-logo span:nth-child(8) {
+    animation: logo-bounce 0.6s var(--ease-bounce) 0.35s;
+}
+
+@keyframes logo-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* ============================================
+   Navigation Menu
+   ============================================ */
+
+.navigation-menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.navigation-link {
+    position: relative;
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    padding: var(--space-2) var(--space-4);
+    transition: color var(--duration-fast) var(--ease-out),
+                transform var(--duration-fast) var(--ease-out);
+    cursor: pointer;
+}
+
+.navigation-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--color-neon-blue),
+        var(--color-neon-cyan)
+    );
+    transform: translateX(-50%);
+    transition: width var(--duration-normal) var(--ease-out);
+    box-shadow: var(--glow-blue);
+}
+
+.navigation-link:hover {
+    color: var(--color-neon-cyan);
+    transform: translateY(-2px);
+}
+
+.navigation-link:hover::before {
+    width: 100%;
+}
+
+.navigation-link.active {
+    color: var(--color-neon-blue);
+}
+
+.navigation-link.active::before {
+    width: 100%;
+}
+
+.navigation-link.active::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -12px;
+    width: 6px;
+    height: 6px;
+    background: var(--color-neon-blue);
+    border-radius: var(--radius-full);
+    transform: translateY(-50%);
+    box-shadow: var(--glow-blue);
+    animation: active-dot-pulse 2s var(--ease-in-out) infinite;
+}
+
+@keyframes active-dot-pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: translateY(-50%) scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: translateY(-50%) scale(1.2);
+    }
+}
+
+/* ============================================
+   Navigation Actions
+   ============================================ */
+
+.navigation-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+/* ============================================
+   Theme Toggle Button
+   ============================================ */
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+    backdrop-filter: var(--backdrop-blur-md);
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--color-neon-blue);
+    box-shadow: var(--glow-blue);
+    transform: scale(1.1);
+}
+
+.theme-icon {
+    color: var(--color-text-primary);
+    transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.theme-toggle:hover .theme-icon {
+    transform: rotate(20deg);
+}
+
+/* Theme icon animation */
+.moon-path {
+    transition: opacity var(--duration-normal) var(--ease-out),
+                transform var(--duration-normal) var(--ease-out);
+    transform-origin: center;
+}
+
+.sun-circle,
+.sun-rays {
+    transition: opacity var(--duration-normal) var(--ease-out),
+                transform var(--duration-normal) var(--ease-out);
+    transform-origin: center;
+}
+
+[data-theme="light"] .moon-path {
+    opacity: 0;
+    transform: rotate(90deg) scale(0);
+}
+
+[data-theme="light"] .sun-circle,
+[data-theme="light"] .sun-rays {
+    opacity: 1;
+}
+
+[data-theme="light"] .sun-rays {
+    animation: sun-rays-rotate 20s linear infinite;
+}
+
+@keyframes sun-rays-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   Burger Menu Button
+   ============================================ */
+
+.burger-menu {
+    width: 40px;
+    height: 40px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+    backdrop-filter: var(--backdrop-blur-md);
+}
+
+.burger-menu:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--color-neon-blue);
+    box-shadow: var(--glow-blue);
+}
+
+.burger-line {
+    width: 20px;
+    height: 2px;
+    background: var(--color-text-primary);
+    border-radius: var(--radius-full);
+    transition: all var(--duration-normal) var(--ease-out);
+}
+
+.burger-menu.active .burger-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.burger-menu.active .burger-line:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+.burger-menu.active .burger-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ============================================
+   Mobile Menu Overlay
+   ============================================ */
+
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: var(--backdrop-blur-md);
+    z-index: var(--z-mobile-menu);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ============================================
+   Mobile Menu
+   ============================================ */
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 80%;
+    max-width: 400px;
+    height: 100%;
+    background: var(--color-dark-surface);
+    border-left: 1px solid var(--glass-border);
+    z-index: calc(var(--z-mobile-menu) + 1);
+    padding: var(--space-20) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    transform: translateX(100%);
+    transition: transform var(--duration-normal) var(--ease-out);
+    box-shadow: -10px 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.mobile-menu.active {
+    transform: translateX(0);
+}
+
+.mobile-menu-link {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    transition: all var(--duration-fast) var(--ease-out);
+    opacity: 0;
+    transform: translateX(50px);
+}
+
+.mobile-menu.active .mobile-menu-link {
+    animation: mobile-link-appear 0.4s var(--ease-out) forwards;
+}
+
+.mobile-menu.active .mobile-menu-link:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.mobile-menu.active .mobile-menu-link:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.mobile-menu.active .mobile-menu-link:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.mobile-menu.active .mobile-menu-link:nth-child(4) {
+    animation-delay: 0.25s;
+}
+
+.mobile-menu.active .mobile-menu-link:nth-child(5) {
+    animation-delay: 0.3s;
+}
+
+@keyframes mobile-link-appear {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.mobile-menu-link:hover {
+    background: var(--glass-bg);
+    color: var(--color-neon-cyan);
+    transform: translateX(10px);
+    box-shadow: var(--glow-cyan);
+}
+
+/* ============================================
+   Scroll to Top Button
+   ============================================ */
+
+.scroll-to-top {
+    position: fixed;
+    bottom: var(--space-8);
+    right: var(--space-8);
+    width: 50px;
+    height: 50px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: var(--z-navigation);
+    opacity: 0;
+    transform: scale(0);
+    transition: all var(--duration-normal) var(--ease-out);
+    backdrop-filter: var(--backdrop-blur-lg);
+}
+
+.scroll-to-top.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.scroll-to-top:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--color-neon-blue);
+    box-shadow: var(--glow-blue);
+    transform: scale(1.1) rotate(360deg);
+}
+
+.scroll-to-top::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid var(--color-neon-blue);
+    border-right: 2px solid var(--color-neon-blue);
+    transform: rotate(-45deg);
+    margin-top: 4px;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .navigation-menu {
+        gap: var(--space-6);
+    }
+    
+    .navigation-link {
+        font-size: var(--font-size-sm);
+    }
+}
+
+@media (max-width: 768px) {
+    .navigation-menu {
+        display: none;
+    }
+    
+    .burger-menu {
+        display: flex;
+    }
+    
+    .navigation-logo {
+        font-size: var(--font-size-xl);
+    }
+    
+    .navigation.scrolled .navigation-logo {
+        font-size: var(--font-size-lg);
+    }
+}
+
+@media (max-width: 480px) {
+    .navigation {
+        height: 64px;
+    }
+    
+    .navigation.scrolled {
+        height: 56px;
+    }
+    
+    .navigation-logo {
+        font-size: var(--font-size-lg);
+    }
+    
+    .navigation.scrolled .navigation-logo {
+        font-size: var(--font-size-base);
+    }
+    
+    .mobile-menu {
+        width: 90%;
+    }
+    
+    .scroll-to-top {
+        width: 45px;
+        height: 45px;
+        bottom: var(--space-6);
+        right: var(--space-6);
+    }
+}
+
+/* ============================================
+   Accessibility
+   ============================================ */
+
+.navigation-link:focus-visible,
+.theme-toggle:focus-visible,
+.burger-menu:focus-visible,
+.mobile-menu-link:focus-visible,
+.scroll-to-top:focus-visible {
+    outline: 2px solid var(--color-neon-blue);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .navigation,
+    .navigation-logo span,
+    .navigation-link,
+    .navigation-link::before,
+    .theme-toggle,
+    .theme-icon,
+    .burger-menu,
+    .burger-line,
+    .mobile-menu-overlay,
+    .mobile-menu,
+    .mobile-menu-link,
+    .scroll-to-top {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    .navigation,
+    .mobile-menu-overlay,
+    .mobile-menu,
+    .scroll-to-top {
+        display: none !important;
+    }
+}

@@ -1,0 +1,979 @@
+/* ============================================
+   Technologies Section - Цифровая Вселенная
+   ============================================ */
+
+/* ============================================
+   Technologies Section Container
+   ============================================ */
+
+.technologies-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--color-dark-bg);
+}
+
+/* Sticky Container for Horizontal Scroll */
+.technologies-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ============================================
+   Horizontal Scroll Container
+   ============================================ */
+
+.technologies-scroll-container {
+    position: relative;
+    display: flex;
+    height: 100vh;
+    width: 500vw;
+    transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* ============================================
+   Technology Panel (Each Screen)
+   ============================================ */
+
+.tech-panel {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-20) var(--container-padding);
+    overflow: hidden;
+}
+
+/* Panel Background Gradients */
+.tech-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        ellipse at center,
+        var(--panel-accent-color, rgba(0, 212, 255, 0.1)) 0%,
+        transparent 70%
+    );
+    opacity: 0.3;
+    z-index: var(--z-background);
+}
+
+/* ============================================
+   Panel Color Themes
+   ============================================ */
+
+.tech-panel[data-theme="quantum"] {
+    --panel-accent-color: rgba(0, 212, 255, 0.15);
+    --panel-primary: var(--color-neon-blue);
+    --panel-secondary: var(--color-neon-cyan);
+}
+
+.tech-panel[data-theme="neural"] {
+    --panel-accent-color: rgba(181, 55, 255, 0.15);
+    --panel-primary: var(--color-neon-purple);
+    --panel-secondary: var(--color-neon-pink);
+}
+
+.tech-panel[data-theme="blockchain"] {
+    --panel-accent-color: rgba(0, 255, 136, 0.15);
+    --panel-primary: var(--color-neon-green);
+    --panel-secondary: var(--color-neon-cyan);
+}
+
+.tech-panel[data-theme="ar"] {
+    --panel-accent-color: rgba(255, 107, 53, 0.15);
+    --panel-primary: var(--color-neon-orange);
+    --panel-secondary: var(--color-neon-gold);
+}
+
+.tech-panel[data-theme="space"] {
+    --panel-accent-color: rgba(255, 215, 0, 0.15);
+    --panel-primary: var(--color-neon-gold);
+    --panel-secondary: var(--color-neon-orange);
+}
+
+/* ============================================
+   Panel Content
+   ============================================ */
+
+.tech-panel-content {
+    position: relative;
+    z-index: var(--z-content);
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-12);
+}
+
+/* Panel Title */
+.tech-panel-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-6xl);
+    font-weight: var(--font-weight-black);
+    letter-spacing: var(--letter-spacing-wider);
+    color: var(--panel-primary);
+    text-shadow: 0 0 20px var(--panel-primary);
+    margin-bottom: var(--space-8);
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity var(--duration-slow) var(--ease-out),
+                transform var(--duration-slow) var(--ease-out);
+}
+
+.tech-panel.active .tech-panel-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Panel Description */
+.tech-panel-description {
+    font-family: var(--font-body);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-secondary);
+    text-align: center;
+    max-width: 700px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity var(--duration-slow) var(--ease-out) 0.2s,
+                transform var(--duration-slow) var(--ease-out) 0.2s;
+}
+
+.tech-panel.active .tech-panel-description {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   Panel Visualization Container
+   ============================================ */
+
+.tech-visualization {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity var(--duration-slow) var(--ease-out) 0.4s,
+                transform var(--duration-slow) var(--ease-out) 0.4s;
+}
+
+.tech-panel.active .tech-visualization {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ============================================
+   Quantum Computing Visualization
+   ============================================ */
+
+.quantum-atom {
+    position: relative;
+    width: 300px;
+    height: 300px;
+}
+
+.quantum-nucleus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    background: var(--color-neon-blue);
+    border-radius: var(--radius-full);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 40px var(--color-neon-blue);
+    animation: quantum-pulse 2s var(--ease-in-out) infinite;
+}
+
+@keyframes quantum-pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+.quantum-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 2px solid var(--color-neon-cyan);
+    border-radius: var(--radius-full);
+    opacity: 0.6;
+}
+
+.quantum-orbit:nth-child(2) {
+    width: 150px;
+    height: 150px;
+    margin: -75px 0 0 -75px;
+    animation: quantum-orbit-1 4s linear infinite;
+}
+
+.quantum-orbit:nth-child(3) {
+    width: 200px;
+    height: 100px;
+    margin: -50px 0 0 -100px;
+    animation: quantum-orbit-2 6s linear infinite;
+}
+
+.quantum-orbit:nth-child(4) {
+    width: 250px;
+    height: 125px;
+    margin: -62.5px 0 0 -125px;
+    animation: quantum-orbit-3 8s linear infinite;
+}
+
+@keyframes quantum-orbit-1 {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes quantum-orbit-2 {
+    from { transform: rotate(0deg) rotateY(60deg); }
+    to { transform: rotate(360deg) rotateY(60deg); }
+}
+
+@keyframes quantum-orbit-3 {
+    from { transform: rotate(0deg) rotateY(-60deg); }
+    to { transform: rotate(360deg) rotateY(-60deg); }
+}
+
+.quantum-particle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--color-neon-blue);
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 20px var(--color-neon-blue);
+}
+
+/* ============================================
+   Neural Network Visualization
+   ============================================ */
+
+.neural-network {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 var(--space-12);
+}
+
+.neural-layer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    justify-content: center;
+}
+
+.neural-node {
+    width: 40px;
+    height: 40px;
+    background: var(--color-dark-surface);
+    border: 2px solid var(--color-neon-purple);
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 20px var(--color-neon-purple);
+    position: relative;
+    animation: neural-node-pulse 2s var(--ease-in-out) infinite;
+}
+
+.neural-node:nth-child(1) { animation-delay: 0s; }
+.neural-node:nth-child(2) { animation-delay: 0.2s; }
+.neural-node:nth-child(3) { animation-delay: 0.4s; }
+.neural-node:nth-child(4) { animation-delay: 0.6s; }
+
+@keyframes neural-node-pulse {
+    0%, 100% {
+        transform: scale(1);
+        border-color: var(--color-neon-purple);
+    }
+    50% {
+        transform: scale(1.1);
+        border-color: var(--color-neon-pink);
+    }
+}
+
+.neural-connection {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-neon-purple), var(--color-neon-pink));
+    transform-origin: left center;
+    opacity: 0.4;
+}
+
+.neural-impulse {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--color-neon-pink);
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 15px var(--color-neon-pink);
+    animation: neural-impulse 2s linear infinite;
+}
+
+@keyframes neural-impulse {
+    0% {
+        left: 0;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   Blockchain Visualization
+   ============================================ */
+
+.blockchain-chain {
+    display: flex;
+    gap: var(--space-6);
+    align-items: center;
+}
+
+.blockchain-block {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    background: var(--glass-bg);
+    border: 2px solid var(--color-neon-green);
+    border-radius: var(--radius-lg);
+    backdrop-filter: var(--backdrop-blur-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+    animation: blockchain-block-appear 0.6s var(--ease-out) forwards;
+}
+
+.blockchain-block:nth-child(1) { animation-delay: 0s; }
+.blockchain-block:nth-child(2) { animation-delay: 0.3s; }
+.blockchain-block:nth-child(3) { animation-delay: 0.6s; }
+.blockchain-block:nth-child(4) { animation-delay: 0.9s; }
+
+@keyframes blockchain-block-appear {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.blockchain-hash {
+    font-family: 'Courier New', monospace;
+    font-size: var(--font-size-xs);
+    color: var(--color-neon-green);
+    text-shadow: 0 0 5px var(--color-neon-green);
+    animation: blockchain-hash-update 1.5s linear infinite;
+}
+
+@keyframes blockchain-hash-update {
+    0%, 90% {
+        opacity: 1;
+    }
+    95% {
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.blockchain-connector {
+    width: 40px;
+    height: 2px;
+    background: var(--color-neon-green);
+    box-shadow: 0 0 10px var(--color-neon-green);
+    position: relative;
+}
+
+.blockchain-connector::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    background: var(--color-neon-green);
+    border-radius: var(--radius-full);
+    transform: translateY(-50%);
+    box-shadow: 0 0 15px var(--color-neon-green);
+}
+
+/* ============================================
+   AR Visualization
+   ============================================ */
+
+.ar-frame {
+    position: relative;
+    width: 400px;
+    height: 300px;
+    border: 3px solid var(--color-neon-orange);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 0 30px var(--color-neon-orange);
+    overflow: hidden;
+}
+
+.ar-corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--color-neon-orange);
+}
+
+.ar-corner:nth-child(1) {
+    top: 0;
+    left: 0;
+    border-right: none;
+    border-bottom: none;
+}
+
+.ar-corner:nth-child(2) {
+    top: 0;
+    right: 0;
+    border-left: none;
+    border-bottom: none;
+}
+
+.ar-corner:nth-child(3) {
+    bottom: 0;
+    left: 0;
+    border-right: none;
+    border-top: none;
+}
+
+.ar-corner:nth-child(4) {
+    bottom: 0;
+    right: 0;
+    border-left: none;
+    border-top: none;
+}
+
+.ar-scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-neon-orange), transparent);
+    box-shadow: 0 0 20px var(--color-neon-orange);
+    animation: ar-scan 2s linear infinite;
+}
+
+@keyframes ar-scan {
+    0% {
+        top: 0;
+    }
+    100% {
+        top: 100%;
+    }
+}
+
+.ar-object {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    border: 2px solid var(--color-neon-gold);
+    border-radius: var(--radius-lg);
+    transform: translate(-50%, -50%) rotateX(45deg) rotateY(45deg);
+    transform-style: preserve-3d;
+    animation: ar-object-rotate 4s linear infinite;
+    box-shadow: 0 0 30px var(--color-neon-gold);
+}
+
+@keyframes ar-object-rotate {
+    from {
+        transform: translate(-50%, -50%) rotateX(45deg) rotateY(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotateX(45deg) rotateY(360deg);
+    }
+}
+
+.ar-marker {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-neon-orange);
+    border-radius: var(--radius-full);
+    animation: ar-marker-pulse 1.5s var(--ease-in-out) infinite;
+}
+
+.ar-marker:nth-child(6) {
+    top: 20%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.ar-marker:nth-child(7) {
+    top: 20%;
+    right: 20%;
+    animation-delay: 0.3s;
+}
+
+.ar-marker:nth-child(8) {
+    bottom: 20%;
+    left: 20%;
+    animation-delay: 0.6s;
+}
+
+.ar-marker:nth-child(9) {
+    bottom: 20%;
+    right: 20%;
+    animation-delay: 0.9s;
+}
+
+@keyframes ar-marker-pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   Space/Solar System Visualization
+   ============================================ */
+
+.solar-system {
+    position: relative;
+    width: 500px;
+    height: 500px;
+}
+
+.solar-sun {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    background: var(--color-neon-gold);
+    border-radius: var(--radius-full);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 60px var(--color-neon-gold);
+    animation: solar-sun-pulse 3s var(--ease-in-out) infinite;
+}
+
+@keyframes solar-sun-pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 60px var(--color-neon-gold);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        box-shadow: 0 0 80px var(--color-neon-gold);
+    }
+}
+
+.solar-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: var(--radius-full);
+    transform: translate(-50%, -50%);
+}
+
+.solar-orbit:nth-child(2) {
+    width: 120px;
+    height: 120px;
+}
+
+.solar-orbit:nth-child(3) {
+    width: 180px;
+    height: 180px;
+}
+
+.solar-orbit:nth-child(4) {
+    width: 240px;
+    height: 240px;
+}
+
+.solar-orbit:nth-child(5) {
+    width: 300px;
+    height: 300px;
+}
+
+.solar-planet {
+    position: absolute;
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 20px currentColor;
+}
+
+.solar-planet:nth-child(1) {
+    width: 15px;
+    height: 15px;
+    background: var(--color-neon-cyan);
+    animation: solar-orbit-1 4s linear infinite;
+}
+
+.solar-planet:nth-child(2) {
+    width: 20px;
+    height: 20px;
+    background: var(--color-neon-blue);
+    animation: solar-orbit-2 6s linear infinite;
+}
+
+.solar-planet:nth-child(3) {
+    width: 25px;
+    height: 25px;
+    background: var(--color-neon-green);
+    animation: solar-orbit-3 8s linear infinite;
+}
+
+.solar-planet:nth-child(4) {
+    width: 18px;
+    height: 18px;
+    background: var(--color-neon-orange);
+    animation: solar-orbit-4 10s linear infinite;
+}
+
+@keyframes solar-orbit-1 {
+    from {
+        transform: rotate(0deg) translateX(60px) rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg) translateX(60px) rotate(-360deg);
+    }
+}
+
+@keyframes solar-orbit-2 {
+    from {
+        transform: rotate(0deg) translateX(90px) rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg) translateX(90px) rotate(-360deg);
+    }
+}
+
+@keyframes solar-orbit-3 {
+    from {
+        transform: rotate(0deg) translateX(120px) rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg) translateX(120px) rotate(-360deg);
+    }
+}
+
+@keyframes solar-orbit-4 {
+    from {
+        transform: rotate(0deg) translateX(150px) rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg) translateX(150px) rotate(-360deg);
+    }
+}
+
+/* ============================================
+   Progress Indicator
+   ============================================ */
+
+.tech-progress {
+    position: fixed;
+    bottom: var(--space-8);
+    left: 50%;
+    transform: translateX(-50%);
+    height: 2px;
+    width: 200px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    z-index: var(--z-content);
+}
+
+.tech-progress-bar {
+    height: 100%;
+    width: 20%;
+    background: linear-gradient(90deg, var(--color-neon-blue), var(--color-neon-purple));
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 20px var(--color-neon-blue);
+    transition: width var(--duration-normal) var(--ease-out),
+                background var(--duration-normal) var(--ease-out);
+}
+
+/* ============================================
+   Navigation Dots
+   ============================================ */
+
+.tech-nav-dots {
+    position: fixed;
+    right: var(--space-8);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    z-index: var(--z-content);
+}
+
+.tech-nav-dot {
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+}
+
+.tech-nav-dot:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(1.2);
+}
+
+.tech-nav-dot.active {
+    background: var(--color-neon-blue);
+    border-color: var(--color-neon-blue);
+    box-shadow: 0 0 20px var(--color-neon-blue);
+    transform: scale(1.3);
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .tech-panel-title {
+        font-size: var(--font-size-5xl);
+    }
+
+    .tech-panel-description {
+        font-size: var(--font-size-base);
+    }
+
+    .tech-visualization {
+        max-width: 500px;
+        height: 350px;
+    }
+
+    .quantum-atom {
+        width: 250px;
+        height: 250px;
+    }
+
+    .ar-frame {
+        width: 350px;
+        height: 250px;
+    }
+
+    .solar-system {
+        width: 400px;
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tech-panel {
+        padding: var(--space-16) var(--container-padding);
+    }
+
+    .tech-panel-title {
+        font-size: var(--font-size-4xl);
+        margin-bottom: var(--space-6);
+    }
+
+    .tech-panel-description {
+        font-size: var(--font-size-sm);
+    }
+
+    .tech-visualization {
+        max-width: 400px;
+        height: 300px;
+    }
+
+    .quantum-atom {
+        width: 200px;
+        height: 200px;
+    }
+
+    .neural-network {
+        padding: 0 var(--space-6);
+    }
+
+    .neural-node {
+        width: 30px;
+        height: 30px;
+    }
+
+    .blockchain-chain {
+        gap: var(--space-4);
+    }
+
+    .blockchain-block {
+        width: 80px;
+        height: 80px;
+    }
+
+    .blockchain-connector {
+        width: 20px;
+    }
+
+    .ar-frame {
+        width: 300px;
+        height: 200px;
+    }
+
+    .solar-system {
+        width: 300px;
+        height: 300px;
+    }
+
+    .tech-nav-dots {
+        right: var(--space-4);
+    }
+
+    .tech-progress {
+        width: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tech-panel-title {
+        font-size: var(--font-size-3xl);
+    }
+
+    .tech-panel-description {
+        font-size: var(--font-size-xs);
+    }
+
+    .tech-visualization {
+        max-width: 300px;
+        height: 250px;
+    }
+
+    .quantum-atom {
+        width: 150px;
+        height: 150px;
+    }
+
+    .quantum-nucleus {
+        width: 30px;
+        height: 30px;
+    }
+
+    .neural-node {
+        width: 25px;
+        height: 25px;
+    }
+
+    .blockchain-block {
+        width: 60px;
+        height: 60px;
+        padding: var(--space-2);
+    }
+
+    .blockchain-hash {
+        font-size: 8px;
+    }
+
+    .ar-frame {
+        width: 250px;
+        height: 180px;
+    }
+
+    .ar-object {
+        width: 60px;
+        height: 60px;
+    }
+
+    .solar-system {
+        width: 250px;
+        height: 250px;
+    }
+
+    .solar-sun {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ============================================
+   Accessibility - Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .quantum-nucleus,
+    .quantum-orbit,
+    .neural-node,
+    .neural-impulse,
+    .blockchain-block,
+    .ar-scan-line,
+    .ar-object,
+    .ar-marker,
+    .solar-sun,
+    .solar-planet {
+        animation: none;
+    }
+
+    .tech-panel-title,
+    .tech-panel-description,
+    .tech-visualization {
+        transition: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    .technologies-section {
+        height: auto;
+    }
+
+    .technologies-scroll-container {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .tech-panel {
+        width: 100%;
+        height: auto;
+        page-break-inside: avoid;
+    }
+
+    .tech-progress,
+    .tech-nav-dots {
+        display: none;
+    }
+}

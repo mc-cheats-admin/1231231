@@ -1,0 +1,653 @@
+/* ============================================
+   Statistics Section - Цифровая Вселенная
+   ============================================ */
+
+/* ============================================
+   Statistics Section Container
+   ============================================ */
+
+.statistics-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--section-padding-y) 0;
+    overflow: hidden;
+    background: var(--color-dark-bg);
+}
+
+/* ============================================
+   Perspective Grid Background
+   ============================================ */
+
+.statistics-bg-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-background);
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+.statistics-grid-container {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 200%;
+    height: 100%;
+    transform: translateX(-50%) rotateX(60deg);
+    transform-origin: center bottom;
+    background-image: 
+        linear-gradient(rgba(0, 212, 255, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.2) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: statistics-grid-move 20s linear infinite;
+}
+
+@keyframes statistics-grid-move {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 80px 80px;
+    }
+}
+
+/* Grid Light Pulses */
+.statistics-grid-pulse {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-neon-blue) 50%,
+        transparent
+    );
+    box-shadow: 0 0 20px var(--color-neon-blue);
+    opacity: 0;
+    animation: statistics-pulse-move 4s ease-in-out infinite;
+}
+
+.statistics-grid-pulse:nth-child(1) {
+    top: 20%;
+    animation-delay: 0s;
+}
+
+.statistics-grid-pulse:nth-child(2) {
+    top: 40%;
+    animation-delay: 1s;
+}
+
+.statistics-grid-pulse:nth-child(3) {
+    top: 60%;
+    animation-delay: 2s;
+}
+
+.statistics-grid-pulse:nth-child(4) {
+    top: 80%;
+    animation-delay: 3s;
+}
+
+@keyframes statistics-pulse-move {
+    0% {
+        left: -100%;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+/* Vertical Pulses */
+.statistics-grid-pulse-vertical {
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(
+        180deg,
+        transparent,
+        var(--color-neon-cyan) 50%,
+        transparent
+    );
+    box-shadow: 0 0 20px var(--color-neon-cyan);
+    opacity: 0;
+    animation: statistics-pulse-move-vertical 5s ease-in-out infinite;
+}
+
+.statistics-grid-pulse-vertical:nth-child(5) {
+    left: 20%;
+    animation-delay: 0.5s;
+}
+
+.statistics-grid-pulse-vertical:nth-child(6) {
+    left: 50%;
+    animation-delay: 1.5s;
+}
+
+.statistics-grid-pulse-vertical:nth-child(7) {
+    left: 80%;
+    animation-delay: 2.5s;
+}
+
+@keyframes statistics-pulse-move-vertical {
+    0% {
+        top: -100%;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   Statistics Content
+   ============================================ */
+
+.statistics-container {
+    position: relative;
+    z-index: var(--z-content);
+    max-width: var(--container-max-width);
+    width: 100%;
+    padding: 0 var(--container-padding);
+}
+
+/* ============================================
+   Statistics Grid
+   ============================================ */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-12);
+    margin: 0 auto;
+}
+
+/* ============================================
+   Statistic Item
+   ============================================ */
+
+.statistic-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-12);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    backdrop-filter: var(--backdrop-blur-lg);
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+    transition: all var(--duration-slow) var(--ease-out);
+}
+
+.statistic-item.animate {
+    animation: statistic-item-appear 0.8s var(--ease-out) forwards;
+}
+
+.statistic-item:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.statistic-item:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.statistic-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.statistic-item:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+@keyframes statistic-item-appear {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Hover Effect */
+.statistic-item:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: var(--stat-color, var(--color-neon-blue));
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                0 0 40px var(--stat-glow, var(--glow-blue));
+}
+
+.statistic-item:hover::before {
+    opacity: 1;
+}
+
+/* Gradient Overlay on Hover */
+.statistic-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at center,
+        var(--stat-color-alpha, rgba(0, 212, 255, 0.1)) 0%,
+        transparent 70%
+    );
+    border-radius: var(--radius-xl);
+    opacity: 0;
+    transition: opacity var(--duration-normal) var(--ease-out);
+    pointer-events: none;
+}
+
+/* Color Themes for Each Stat */
+.statistic-item[data-stat="projects"] {
+    --stat-color: var(--color-neon-blue);
+    --stat-glow: var(--glow-blue);
+    --stat-color-alpha: rgba(0, 212, 255, 0.1);
+}
+
+.statistic-item[data-stat="users"] {
+    --stat-color: var(--color-neon-purple);
+    --stat-glow: var(--glow-purple);
+    --stat-color-alpha: rgba(181, 55, 255, 0.1);
+}
+
+.statistic-item[data-stat="uptime"] {
+    --stat-color: var(--color-neon-green);
+    --stat-glow: var(--glow-green);
+    --stat-color-alpha: rgba(0, 255, 136, 0.1);
+}
+
+.statistic-item[data-stat="support"] {
+    --stat-color: var(--color-neon-gold);
+    --stat-glow: var(--glow-gold);
+    --stat-color-alpha: rgba(255, 215, 0, 0.1);
+}
+
+/* ============================================
+   Statistic Number
+   ============================================ */
+
+.statistic-number {
+    font-family: var(--font-heading);
+    font-size: var(--stat-number-size);
+    font-weight: var(--font-weight-black);
+    line-height: 1;
+    color: var(--stat-color, var(--color-neon-blue));
+    text-shadow: var(--stat-glow, var(--glow-blue));
+    margin-bottom: var(--space-4);
+    position: relative;
+}
+
+/* Number Counter Animation */
+.statistic-number[data-count] {
+    display: inline-block;
+}
+
+/* Neon Glow Animation */
+.statistic-number::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(
+        circle,
+        var(--stat-color-alpha, rgba(0, 212, 255, 0.3)) 0%,
+        transparent 70%
+    );
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: statistic-glow-pulse 2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes statistic-glow-pulse {
+    0%, 100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+/* Number Texture Effect */
+.statistic-number {
+    background: linear-gradient(
+        180deg,
+        var(--stat-color) 0%,
+        var(--stat-color) 50%,
+        rgba(255, 255, 255, 0.8) 50%,
+        rgba(255, 255, 255, 0.8) 100%
+    );
+    background-size: 100% 200%;
+    background-position: 0% 0%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: statistic-number-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes statistic-number-shimmer {
+    0%, 100% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 0% 100%;
+    }
+}
+
+/* ============================================
+   Statistic Label
+   ============================================ */
+
+.statistic-label {
+    font-family: var(--font-body);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wide);
+    color: var(--color-text-secondary);
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* ============================================
+   Statistic Icon (Optional)
+   ============================================ */
+
+.statistic-icon {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    width: 40px;
+    height: 40px;
+    opacity: 0.3;
+    transition: opacity var(--duration-normal) var(--ease-out),
+                transform var(--duration-normal) var(--ease-out);
+}
+
+.statistic-item:hover .statistic-icon {
+    opacity: 0.6;
+    transform: rotate(15deg) scale(1.1);
+}
+
+.statistic-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--stat-color, var(--color-neon-blue));
+    stroke-width: 2;
+}
+
+/* ============================================
+   Parallax Effect on Scroll
+   ============================================ */
+
+.statistics-section[data-parallax] {
+    transition: transform var(--duration-normal) var(--ease-out);
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .statistics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-8);
+    }
+
+    .statistic-number {
+        font-size: clamp(3rem, 6vw, 5rem);
+    }
+
+    .statistic-label {
+        font-size: var(--font-size-base);
+    }
+
+    .statistics-grid-container {
+        background-size: 60px 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .statistics-section {
+        padding: var(--section-padding-y-mobile) 0;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .statistic-item {
+        padding: var(--space-8);
+    }
+
+    .statistic-number {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        margin-bottom: var(--space-3);
+    }
+
+    .statistic-label {
+        font-size: var(--font-size-sm);
+    }
+
+    .statistics-grid-container {
+        background-size: 40px 40px;
+    }
+
+    .statistic-icon {
+        width: 30px;
+        height: 30px;
+        top: var(--space-3);
+        right: var(--space-3);
+    }
+}
+
+@media (max-width: 480px) {
+    .statistic-item {
+        padding: var(--space-6);
+    }
+
+    .statistic-number {
+        font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .statistic-label {
+        font-size: var(--font-size-xs);
+    }
+
+    .statistics-grid-container {
+        background-size: 30px 30px;
+    }
+}
+
+/* ============================================
+   Accessibility - Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .statistics-grid-container {
+        animation: none;
+    }
+
+    .statistics-grid-pulse,
+    .statistics-grid-pulse-vertical {
+        animation: none;
+        opacity: 0.3;
+    }
+
+    .statistic-number::after {
+        animation: none;
+    }
+
+    .statistic-number {
+        animation: none;
+        background-position: 0% 0%;
+    }
+
+    .statistic-item:hover {
+        transform: none;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    .statistics-bg-grid {
+        display: none;
+    }
+
+    .statistic-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .statistic-number {
+        text-shadow: none;
+        -webkit-text-fill-color: currentColor;
+    }
+}
+
+/* ============================================
+   High Contrast Mode Support
+   ============================================ */
+
+@media (prefers-contrast: high) {
+    .statistic-item {
+        border-width: 2px;
+    }
+
+    .statistic-number {
+        text-shadow: none;
+    }
+}
+
+/* ============================================
+   Dark Mode Adjustments
+   ============================================ */
+
+[data-theme="light"] .statistics-section {
+    background: var(--color-dark-bg);
+}
+
+[data-theme="light"] .statistics-grid-container {
+    background-image: 
+        linear-gradient(rgba(0, 99, 204, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 99, 204, 0.3) 1px, transparent 1px);
+}
+
+[data-theme="light"] .statistic-item {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .statistic-label {
+    color: rgba(0, 0, 0, 0.7);
+}
+
+/* ============================================
+   Loading State
+   ============================================ */
+
+.statistic-item.loading .statistic-number {
+    opacity: 0.3;
+    animation: statistic-loading-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes statistic-loading-pulse {
+    0%, 100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* ============================================
+   Counter Animation Classes
+   ============================================ */
+
+.statistic-number.counting {
+    animation: statistic-counting-shake 0.1s ease-in-out;
+}
+
+@keyframes statistic-counting-shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-2px);
+    }
+    75% {
+        transform: translateX(2px);
+    }
+}
+
+/* ============================================
+   Suffix/Prefix Styling
+   ============================================ */
+
+.statistic-number-suffix,
+.statistic-number-prefix {
+    font-size: 0.6em;
+    opacity: 0.8;
+}
+
+/* ============================================
+   Decorative Elements
+   ============================================ */
+
+.statistic-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--stat-color, var(--color-neon-blue)) 50%,
+        transparent
+    );
+    opacity: 0;
+    transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.statistic-item:hover::after {
+    opacity: 1;
+}

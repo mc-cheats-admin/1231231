@@ -1,0 +1,684 @@
+/* ============================================
+   Theme Switching - Цифровая Вселенная
+   ============================================ */
+
+/* ============================================
+   Theme Transition Container
+   ============================================ */
+
+.theme-transition-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.theme-transition-circle {
+    position: absolute;
+    border-radius: var(--radius-full);
+    background: var(--color-dark-bg);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform var(--duration-slowest) var(--ease-out);
+}
+
+.theme-transition-circle.expanding {
+    transform: translate(-50%, -50%) scale(3);
+}
+
+/* ============================================
+   Theme Toggle Button
+   ============================================ */
+
+.theme-toggle {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    backdrop-filter: var(--backdrop-blur-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-out);
+    overflow: hidden;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--color-neon-blue);
+    box-shadow: 0 0 20px var(--color-neon-blue);
+    transform: scale(1.1);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Theme Icon Container */
+.theme-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    color: var(--color-text-primary);
+    transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.theme-toggle:hover .theme-icon {
+    transform: rotate(15deg);
+}
+
+/* Moon Path (Dark Theme) */
+.moon-path {
+    transition: opacity var(--duration-normal) var(--ease-out),
+                transform var(--duration-normal) var(--ease-out);
+}
+
+[data-theme="light"] .moon-path {
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+}
+
+/* Sun Elements (Light Theme) */
+.sun-circle,
+.sun-rays {
+    transition: opacity var(--duration-normal) var(--ease-out),
+                transform var(--duration-normal) var(--ease-out);
+}
+
+[data-theme="dark"] .sun-circle,
+[data-theme="dark"] .sun-rays {
+    opacity: 0;
+    transform: scale(0) rotate(90deg);
+}
+
+[data-theme="light"] .sun-circle,
+[data-theme="light"] .sun-rays {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+/* Sun Rays Animation */
+[data-theme="light"] .sun-rays {
+    animation: sun-rays-rotate 20s linear infinite;
+}
+
+@keyframes sun-rays-rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   Light Theme Overrides
+   ============================================ */
+
+[data-theme="light"] {
+    /* Background Colors */
+    --color-dark-bg: #ffffff;
+    --color-dark-surface: #f5f5f7;
+    --color-dark-elevated: #e8e8ed;
+    
+    /* Text Colors */
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: rgba(0, 0, 0, 0.7);
+    --color-text-tertiary: rgba(0, 0, 0, 0.5);
+    --color-text-disabled: rgba(0, 0, 0, 0.3);
+    
+    /* Neon Colors (Adjusted for Light Theme) */
+    --color-neon-blue: #0099cc;
+    --color-neon-cyan: #00ccbb;
+    --color-neon-purple: #8833cc;
+    --color-neon-pink: #cc0055;
+    --color-neon-green: #00cc66;
+    --color-neon-orange: #cc5522;
+    --color-neon-gold: #ccaa00;
+    
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    
+    /* Shadows (Enhanced for Light Theme) */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    
+    /* Glow Effects (Reduced for Light Theme) */
+    --glow-blue: 0 0 10px rgba(0, 153, 204, 0.3), 0 0 20px rgba(0, 153, 204, 0.2);
+    --glow-purple: 0 0 10px rgba(136, 51, 204, 0.3), 0 0 20px rgba(136, 51, 204, 0.2);
+    --glow-cyan: 0 0 10px rgba(0, 204, 187, 0.3), 0 0 20px rgba(0, 204, 187, 0.2);
+    --glow-pink: 0 0 10px rgba(204, 0, 85, 0.3), 0 0 20px rgba(204, 0, 85, 0.2);
+    --glow-green: 0 0 10px rgba(0, 204, 102, 0.3), 0 0 20px rgba(0, 204, 102, 0.2);
+    --glow-orange: 0 0 10px rgba(204, 85, 34, 0.3), 0 0 20px rgba(204, 85, 34, 0.2);
+    --glow-gold: 0 0 10px rgba(204, 170, 0, 0.3), 0 0 20px rgba(204, 170, 0, 0.2);
+}
+
+/* ============================================
+   Light Theme Component Adjustments
+   ============================================ */
+
+/* Navigation */
+[data-theme="light"] .navigation {
+    background: rgba(255, 255, 255, 0.9);
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .navigation.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .navigation-link {
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .navigation-link::after {
+    background: var(--color-neon-blue);
+}
+
+/* Mobile Menu */
+[data-theme="light"] .mobile-menu {
+    background: rgba(255, 255, 255, 0.95);
+    border-left-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .mobile-menu-overlay {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Hero Section */
+[data-theme="light"] .hero-section {
+    background: linear-gradient(135deg, #f5f5f7 0%, #e8e8ed 100%);
+}
+
+[data-theme="light"] .hero-title {
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .hero-subtitle {
+    color: var(--color-text-secondary);
+}
+
+[data-theme="light"] .hero-cta {
+    background: var(--glass-bg);
+    border-color: var(--color-neon-blue);
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .hero-cta:hover {
+    background: rgba(0, 153, 204, 0.1);
+}
+
+/* Dodecahedron */
+[data-theme="light"] .dodecahedron-face {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: var(--color-neon-blue);
+}
+
+/* Capability Cards */
+[data-theme="light"] .capability-card {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .capability-card:hover {
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] .capability-title {
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .capability-description {
+    color: var(--color-text-secondary);
+}
+
+/* Technologies Section */
+[data-theme="light"] .tech-panel {
+    background: linear-gradient(135deg, #ffffff 0%, #f5f5f7 100%);
+}
+
+[data-theme="light"] .tech-panel-title {
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .tech-panel-description {
+    color: var(--color-text-secondary);
+}
+
+/* Gallery */
+[data-theme="light"] .gallery-filter-btn {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .gallery-filter-btn.active {
+    background: var(--color-neon-blue);
+    color: #ffffff;
+}
+
+[data-theme="light"] .gallery-item {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Statistics */
+[data-theme="light"] .statistic-item {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .statistic-number {
+    color: var(--stat-color);
+}
+
+[data-theme="light"] .statistic-label {
+    color: var(--color-text-secondary);
+}
+
+/* Timeline */
+[data-theme="light"] .timeline-line {
+    background: linear-gradient(
+        180deg,
+        var(--color-neon-blue),
+        var(--color-neon-purple),
+        var(--color-neon-cyan)
+    );
+}
+
+[data-theme="light"] .timeline-card {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .timeline-year {
+    color: var(--color-neon-green);
+}
+
+[data-theme="light"] .timeline-event-title {
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .timeline-event-description {
+    color: var(--color-text-secondary);
+}
+
+/* Testimonials */
+[data-theme="light"] .testimonial-slide {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .testimonial-quote {
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .testimonial-author-name {
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .testimonial-author-position {
+    color: var(--color-text-secondary);
+}
+
+/* Cube Section */
+[data-theme="light"] .cube-face {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: var(--color-neon-blue);
+}
+
+[data-theme="light"] .cube-face-title {
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .cube-face-description {
+    color: var(--color-text-secondary);
+}
+
+/* Contact Form */
+[data-theme="light"] .contact-form {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .form-input,
+[data-theme="light"] .form-textarea,
+[data-theme="light"] .form-select {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.2);
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .form-input:focus,
+[data-theme="light"] .form-textarea:focus,
+[data-theme="light"] .form-select:focus {
+    border-color: var(--color-neon-blue);
+}
+
+[data-theme="light"] .form-label {
+    color: var(--color-text-secondary);
+}
+
+[data-theme="light"] .form-submit {
+    background: var(--gradient-blue-purple);
+    color: #ffffff;
+}
+
+/* Footer */
+[data-theme="light"] .footer {
+    background: var(--color-dark-surface);
+    border-top-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .footer-link {
+    color: var(--color-text-secondary);
+}
+
+[data-theme="light"] .footer-link:hover {
+    color: var(--color-neon-blue);
+}
+
+/* Scroll to Top Button */
+[data-theme="light"] .scroll-to-top {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .scroll-to-top:hover {
+    background: var(--color-neon-blue);
+    color: #ffffff;
+}
+
+/* ============================================
+   Particles Canvas Light Theme
+   ============================================ */
+
+[data-theme="light"] .particles-canvas {
+    opacity: 0.4;
+}
+
+/* ============================================
+   Background Adjustments
+   ============================================ */
+
+[data-theme="light"] .section-bg-grid {
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    opacity: 0.5;
+}
+
+[data-theme="light"] .statistics-grid-container {
+    background-image: 
+        linear-gradient(rgba(0, 153, 204, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 153, 204, 0.1) 1px, transparent 1px);
+}
+
+[data-theme="light"] .testimonials-circle {
+    border-color: rgba(0, 153, 204, 0.05);
+}
+
+/* ============================================
+   Selection Color Light Theme
+   ============================================ */
+
+[data-theme="light"] ::selection {
+    background-color: var(--color-neon-blue);
+    color: #ffffff;
+}
+
+[data-theme="light"] ::-moz-selection {
+    background-color: var(--color-neon-blue);
+    color: #ffffff;
+}
+
+/* ============================================
+   Scrollbar Light Theme
+   ============================================ */
+
+[data-theme="light"] ::-webkit-scrollbar-track {
+    background: var(--color-dark-surface);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        var(--color-neon-blue),
+        var(--color-neon-purple)
+    );
+}
+
+[data-theme="light"] * {
+    scrollbar-color: var(--color-neon-blue) var(--color-dark-surface);
+}
+
+/* ============================================
+   Modal Light Theme
+   ============================================ */
+
+[data-theme="light"] .gallery-modal {
+    background: rgba(255, 255, 255, 0.95);
+}
+
+[data-theme="light"] .gallery-modal-content {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .gallery-modal-title {
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .gallery-modal-description {
+    color: var(--color-text-secondary);
+}
+
+/* ============================================
+   Custom Cursor Light Theme
+   ============================================ */
+
+[data-theme="light"] .cursor-dot {
+    background: var(--color-text-primary);
+}
+
+[data-theme="light"] .cursor-outline {
+    border-color: var(--color-text-primary);
+}
+
+/* ============================================
+   Preloader Light Theme
+   ============================================ */
+
+[data-theme="light"] .preloader {
+    background: #ffffff;
+}
+
+[data-theme="light"] .preloader-text {
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .preloader-progress-bar {
+    background: var(--gradient-blue-purple);
+}
+
+/* ============================================
+   Theme Transition Animation
+   ============================================ */
+
+body {
+    transition: background-color var(--duration-slowest) var(--ease-out),
+                color var(--duration-slowest) var(--ease-out);
+}
+
+/* Smooth transition for all themed elements */
+[data-theme-transition] {
+    transition: background-color var(--duration-slowest) var(--ease-out),
+                color var(--duration-slowest) var(--ease-out),
+                border-color var(--duration-slowest) var(--ease-out),
+                box-shadow var(--duration-slowest) var(--ease-out);
+}
+
+/* ============================================
+   Theme Preference Detection
+   ============================================ */
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+        --color-dark-bg: #ffffff;
+        --color-dark-surface: #f5f5f7;
+        --color-dark-elevated: #e8e8ed;
+        --color-text-primary: #1a1a1a;
+        --color-text-secondary: rgba(0, 0, 0, 0.7);
+        --color-text-tertiary: rgba(0, 0, 0, 0.5);
+        --color-text-disabled: rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* ============================================
+   Accessibility - High Contrast Mode
+   ============================================ */
+
+@media (prefers-contrast: high) {
+    [data-theme="light"] {
+        --color-text-primary: #000000;
+        --color-text-secondary: rgba(0, 0, 0, 0.8);
+        --glass-border: rgba(0, 0, 0, 0.3);
+    }
+    
+    [data-theme="dark"] {
+        --color-text-primary: #ffffff;
+        --color-text-secondary: rgba(255, 255, 255, 0.9);
+        --glass-border: rgba(255, 255, 255, 0.3);
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    [data-theme="dark"] {
+        --color-dark-bg: #ffffff;
+        --color-text-primary: #000000;
+        --color-text-secondary: rgba(0, 0, 0, 0.7);
+    }
+    
+    .theme-toggle {
+        display: none;
+    }
+    
+    .particles-canvas {
+        display: none;
+    }
+}
+
+/* ============================================
+   Reduced Motion Support
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-transition-circle {
+        transition: none;
+    }
+    
+    .theme-icon {
+        transition: none;
+    }
+    
+    .sun-rays {
+        animation: none;
+    }
+}
+
+/* ============================================
+   Theme Loading State
+   ============================================ */
+
+body:not([data-theme]) {
+    opacity: 0;
+    animation: theme-fade-in 0.3s var(--ease-out) forwards;
+}
+
+@keyframes theme-fade-in {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   Theme Persistence Indicator
+   ============================================ */
+
+.theme-saved-indicator {
+    position: fixed;
+    bottom: var(--space-8);
+    right: var(--space-8);
+    padding: var(--space-3) var(--space-6);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: var(--backdrop-blur-md);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    z-index: 9998;
+    transition: opacity var(--duration-normal) var(--ease-out),
+                transform var(--duration-normal) var(--ease-out);
+}
+
+.theme-saved-indicator.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   Easter Egg - Rainbow Mode Theme
+   ============================================ */
+
+[data-theme="rainbow"] {
+    animation: rainbow-theme 3s linear infinite;
+}
+
+@keyframes rainbow-theme {
+    0% {
+        filter: hue-rotate(0deg);
+    }
+    100% {
+        filter: hue-rotate(360deg);
+    }
+}
+
+[data-theme="rainbow"] .particles-canvas {
+    animation: rainbow-particles 2s linear infinite;
+}
+
+@keyframes rainbow-particles {
+    0% {
+        filter: hue-rotate(0deg) brightness(1.5);
+    }
+    100% {
+        filter: hue-rotate(360deg) brightness(1.5);
+    }
+}
+
+[data-theme="rainbow"] * {
+    animation-duration: 0.5s !important;
+}

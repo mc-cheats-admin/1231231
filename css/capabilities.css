@@ -1,0 +1,548 @@
+/* ============================================
+   Capabilities Section - Цифровая Вселенная
+   ============================================ */
+
+/* ============================================
+   Capabilities Section Container
+   ============================================ */
+
+.capabilities-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: var(--section-padding-y) 0;
+    background: var(--color-dark-bg);
+    overflow: hidden;
+}
+
+/* ============================================
+   Capabilities Grid
+   ============================================ */
+
+.capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+/* ============================================
+   Capability Card
+   ============================================ */
+
+.capability-card {
+    position: relative;
+    width: 100%;
+    min-height: var(--capability-card-height);
+    padding: var(--space-8);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    backdrop-filter: var(--backdrop-blur-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(50px) rotate(5deg);
+    transition: all var(--duration-normal) var(--ease-out);
+}
+
+.capability-card.animate {
+    animation: capability-card-appear 0.8s var(--ease-out) forwards;
+}
+
+@keyframes capability-card-appear {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+/* Staggered animation delays */
+.capability-card:nth-child(1).animate {
+    animation-delay: 0s;
+}
+
+.capability-card:nth-child(2).animate {
+    animation-delay: 0.1s;
+}
+
+.capability-card:nth-child(3).animate {
+    animation-delay: 0.2s;
+}
+
+.capability-card:nth-child(4).animate {
+    animation-delay: 0.3s;
+}
+
+.capability-card:nth-child(5).animate {
+    animation-delay: 0.4s;
+}
+
+.capability-card:nth-child(6).animate {
+    animation-delay: 0.5s;
+}
+
+/* Hover Effects */
+.capability-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--card-accent-color, var(--color-neon-blue));
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                0 0 40px var(--card-glow-color, rgba(0, 212, 255, 0.3));
+}
+
+.capability-card:hover ~ .capability-card:not(:hover) {
+    opacity: 0.6;
+}
+
+/* Card Color Themes */
+.capability-card[data-color="blue"] {
+    --card-accent-color: var(--color-neon-blue);
+    --card-glow-color: rgba(0, 212, 255, 0.3);
+}
+
+.capability-card[data-color="purple"] {
+    --card-accent-color: var(--color-neon-purple);
+    --card-glow-color: rgba(181, 55, 255, 0.3);
+}
+
+.capability-card[data-color="green"] {
+    --card-accent-color: var(--color-neon-green);
+    --card-glow-color: rgba(0, 255, 136, 0.3);
+}
+
+.capability-card[data-color="cyan"] {
+    --card-accent-color: var(--color-neon-cyan);
+    --card-glow-color: rgba(0, 255, 245, 0.3);
+}
+
+.capability-card[data-color="orange"] {
+    --card-accent-color: var(--color-neon-orange);
+    --card-glow-color: rgba(255, 107, 53, 0.3);
+}
+
+.capability-card[data-color="pink"] {
+    --card-accent-color: var(--color-neon-pink);
+    --card-glow-color: rgba(255, 0, 110, 0.3);
+}
+
+/* ============================================
+   Capability Gradient Top Bar
+   ============================================ */
+
+.capability-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--card-accent-color, var(--color-neon-blue)),
+        transparent
+    );
+    transition: width var(--duration-normal) var(--ease-out);
+    z-index: 2;
+}
+
+.capability-card:hover .capability-gradient {
+    width: 100%;
+}
+
+/* ============================================
+   Capability Icon
+   ============================================ */
+
+.capability-icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: var(--space-6);
+    color: var(--card-accent-color, var(--color-neon-blue));
+    position: relative;
+    z-index: 1;
+}
+
+.capability-icon svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 10px var(--card-glow-color, rgba(0, 212, 255, 0.5)));
+}
+
+/* SVG Path Animation */
+.capability-icon .icon-path {
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+    transition: stroke-dashoffset var(--duration-slower) var(--ease-out);
+}
+
+.capability-card.animate .capability-icon .icon-path {
+    animation: icon-draw 1.5s var(--ease-out) forwards;
+}
+
+.capability-card:nth-child(1).animate .capability-icon .icon-path {
+    animation-delay: 0.3s;
+}
+
+.capability-card:nth-child(2).animate .capability-icon .icon-path {
+    animation-delay: 0.4s;
+}
+
+.capability-card:nth-child(3).animate .capability-icon .icon-path {
+    animation-delay: 0.5s;
+}
+
+.capability-card:nth-child(4).animate .capability-icon .icon-path {
+    animation-delay: 0.6s;
+}
+
+.capability-card:nth-child(5).animate .capability-icon .icon-path {
+    animation-delay: 0.7s;
+}
+
+.capability-card:nth-child(6).animate .capability-icon .icon-path {
+    animation-delay: 0.8s;
+}
+
+@keyframes icon-draw {
+    0% {
+        stroke-dashoffset: 320;
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
+
+/* Icon Circle Animation */
+.capability-icon circle {
+    stroke-dasharray: 94;
+    stroke-dashoffset: 94;
+}
+
+.capability-card.animate .capability-icon circle {
+    animation: icon-circle-draw 1s var(--ease-out) forwards;
+}
+
+.capability-card:nth-child(1).animate .capability-icon circle {
+    animation-delay: 0.5s;
+}
+
+.capability-card:nth-child(2).animate .capability-icon circle {
+    animation-delay: 0.6s;
+}
+
+.capability-card:nth-child(3).animate .capability-icon circle {
+    animation-delay: 0.7s;
+}
+
+.capability-card:nth-child(4).animate .capability-icon circle {
+    animation-delay: 0.8s;
+}
+
+.capability-card:nth-child(5).animate .capability-icon circle {
+    animation-delay: 0.9s;
+}
+
+.capability-card:nth-child(6).animate .capability-icon circle {
+    animation-delay: 1s;
+}
+
+@keyframes icon-circle-draw {
+    0% {
+        stroke-dashoffset: 94;
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
+
+/* Icon Hover Animation */
+.capability-card:hover .capability-icon {
+    animation: icon-pulse 1s var(--ease-in-out) infinite;
+}
+
+@keyframes icon-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ============================================
+   Capability Title
+   ============================================ */
+
+.capability-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-4);
+    letter-spacing: var(--letter-spacing-wide);
+    transition: color var(--duration-fast) var(--ease-out);
+}
+
+.capability-card:hover .capability-title {
+    color: var(--card-accent-color, var(--color-neon-blue));
+    text-shadow: 0 0 10px var(--card-glow-color, rgba(0, 212, 255, 0.5));
+}
+
+/* ============================================
+   Capability Description
+   ============================================ */
+
+.capability-description {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-secondary);
+    flex-grow: 1;
+    transition: color var(--duration-fast) var(--ease-out);
+}
+
+.capability-card:hover .capability-description {
+    color: var(--color-text-primary);
+}
+
+/* ============================================
+   Card Background Glow Effect
+   ============================================ */
+
+.capability-card::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(
+        circle,
+        var(--card-glow-color, rgba(0, 212, 255, 0.2)) 0%,
+        transparent 70%
+    );
+    border-radius: var(--radius-full);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: all var(--duration-normal) var(--ease-out);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.capability-card:hover::before {
+    width: 300%;
+    height: 300%;
+    opacity: 1;
+}
+
+/* ============================================
+   Card Content Z-Index
+   ============================================ */
+
+.capability-icon,
+.capability-title,
+.capability-description {
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   Typewriter Effect for Description
+   ============================================ */
+
+.section-description.typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid var(--color-neon-blue);
+    width: 0;
+    animation: typewriter-text 3s steps(100) 0.5s forwards,
+               typewriter-blink 0.75s step-end infinite;
+}
+
+.section-description.typewriter.complete {
+    border-right: none;
+    animation: none;
+    white-space: normal;
+    width: auto;
+}
+
+@keyframes typewriter-text {
+    0% {
+        width: 0;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+@keyframes typewriter-blink {
+    0%, 100% {
+        border-color: var(--color-neon-blue);
+    }
+    50% {
+        border-color: transparent;
+    }
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .capabilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-6);
+    }
+
+    .capability-card {
+        min-height: 380px;
+        padding: var(--space-6);
+    }
+
+    .capability-icon {
+        width: 70px;
+        height: 70px;
+        margin-bottom: var(--space-5);
+    }
+
+    .capability-title {
+        font-size: var(--font-size-lg);
+    }
+
+    .capability-description {
+        font-size: var(--font-size-sm);
+    }
+}
+
+@media (max-width: 768px) {
+    .capabilities-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+
+    .capability-card {
+        min-height: 350px;
+        padding: var(--space-6);
+    }
+
+    .capability-icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: var(--space-4);
+    }
+
+    .capability-title {
+        font-size: var(--font-size-base);
+        margin-bottom: var(--space-3);
+    }
+
+    .capability-description {
+        font-size: var(--font-size-sm);
+    }
+
+    .section-description.typewriter {
+        white-space: normal;
+        width: auto;
+        border-right: none;
+        animation: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .capability-card {
+        min-height: 320px;
+        padding: var(--space-5);
+    }
+
+    .capability-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .capability-title {
+        font-size: var(--font-size-sm);
+    }
+
+    .capability-description {
+        font-size: var(--font-size-xs);
+    }
+}
+
+/* ============================================
+   Accessibility - Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .capability-card {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .capability-card:hover {
+        transform: none;
+    }
+
+    .capability-icon .icon-path,
+    .capability-icon circle {
+        animation: none;
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+
+    .capability-icon:hover {
+        animation: none;
+    }
+
+    .section-description.typewriter {
+        animation: none;
+        width: auto;
+        white-space: normal;
+        border-right: none;
+    }
+
+    .capability-gradient {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    .capability-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        opacity: 1;
+        transform: none;
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+
+    .capability-icon svg {
+        filter: none;
+    }
+
+    .capability-gradient {
+        display: none;
+    }
+}
